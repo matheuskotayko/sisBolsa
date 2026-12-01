@@ -86,16 +86,16 @@ public class Bolsista {
     public Bolsista() {
         this.publicId = PublicIdGenerator.generateBolsistaId();
         this.usuario = new Usuario();
-        this.usuario.setTipoUsuario("BOLSISTA");
+        this.usuario.setTipoUsuario(TipoUsuario.BOLSISTA);
         this.usuario.setAtivo(true);
     }
 
     public Bolsista(UUID id, String nome, String senha, LocalDate dataNascimento, String curso, String email,
                     String matricula, String cpf, String telefone, boolean ativo, UUID laboratorioId,
-                    String nomeLaboratorio, String tipoUsuario, Cargo cargo) {
+                    String nomeLaboratorio, TipoUsuario tipoUsuario, Cargo cargo) {
         this.id = id;
         this.publicId = PublicIdGenerator.generateBolsistaId();
-        this.usuario = new Usuario(id, nome, email, senha, ativo, tipoUsuario != null ? tipoUsuario : "BOLSISTA", nomeLaboratorio);
+        this.usuario = new Usuario(id, nome, email, senha, ativo, tipoUsuario != null ? tipoUsuario : TipoUsuario.BOLSISTA, nomeLaboratorio);
         this.dataNascimento = dataNascimento;
         this.curso = curso;
         this.matricula = matricula;
@@ -110,7 +110,7 @@ public class Bolsista {
         this.publicId = PublicIdGenerator.generateBolsistaId();
         this.usuario = usuario;
         if (this.usuario != null && this.usuario.getTipoUsuario() == null) {
-            this.usuario.setTipoUsuario("BOLSISTA");
+            this.usuario.setTipoUsuario(TipoUsuario.BOLSISTA);
         }
     }
 
@@ -177,8 +177,8 @@ public class Bolsista {
 
 
 
-    public String getTipoUsuario() { return usuario != null ? usuario.getTipoUsuario() : "BOLSISTA"; }
-    public void setTipoUsuario(String tipoUsuario) {
+    public TipoUsuario getTipoUsuario() { return usuario != null ? usuario.getTipoUsuario() : TipoUsuario.BOLSISTA; }
+    public void setTipoUsuario(TipoUsuario tipoUsuario) {
         garantirUsuario();
         usuario.setTipoUsuario(tipoUsuario);
     }
@@ -207,7 +207,7 @@ public class Bolsista {
     private void garantirUsuario() {
         if (this.usuario == null) {
             this.usuario = new Usuario();
-            this.usuario.setTipoUsuario("BOLSISTA");
+            this.usuario.setTipoUsuario(TipoUsuario.BOLSISTA);
             this.usuario.setAtivo(true);
             if (this.id != null) {
                 this.usuario.setId(this.id);

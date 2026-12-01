@@ -42,14 +42,14 @@ public class Professor {
     public Professor() {
         this.publicId = PublicIdGenerator.generateProfessorId();
         this.usuario = new Usuario();
-        this.usuario.setTipoUsuario("PROFESSOR");
+        this.usuario.setTipoUsuario(TipoUsuario.PROFESSOR);
         this.usuario.setAtivo(true);
     }
 
     public Professor(UUID id, String nome, String email, String senha, boolean ativo) {
         this.id = id;
         this.publicId = PublicIdGenerator.generateProfessorId();
-        this.usuario = new Usuario(id, nome, email, senha, ativo, "PROFESSOR", null);
+        this.usuario = new Usuario(id, nome, email, senha, ativo, TipoUsuario.PROFESSOR, null);
     }
 
     public Professor(UUID id, Usuario usuario) {
@@ -57,7 +57,7 @@ public class Professor {
         this.publicId = PublicIdGenerator.generateProfessorId();
         this.usuario = usuario;
         if (this.usuario != null) {
-            this.usuario.setTipoUsuario("PROFESSOR");
+            this.usuario.setTipoUsuario(TipoUsuario.PROFESSOR);
         }
     }
 
@@ -102,7 +102,7 @@ public class Professor {
 
 
 
-    public String getTipoUsuario() { return "PROFESSOR"; }
+    public TipoUsuario getTipoUsuario() { return TipoUsuario.PROFESSOR; }
     public boolean isAdmin() { return false; }
     public boolean isProfessor() { return true; }
     public boolean isBolsista() { return false; }
@@ -116,7 +116,7 @@ public class Professor {
     private void garantirUsuario() {
         if (this.usuario == null) {
             this.usuario = new Usuario();
-            this.usuario.setTipoUsuario("PROFESSOR");
+            this.usuario.setTipoUsuario(TipoUsuario.PROFESSOR);
             this.usuario.setAtivo(true);
             if (this.id != null) {
                 this.usuario.setId(this.id);

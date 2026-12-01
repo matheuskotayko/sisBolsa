@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.controller;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.dto.request.FrequenciaRequest;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Frequencia;
@@ -59,7 +60,7 @@ class FrequenciaControllerTest {
         adminLogado.setId(UUID.randomUUID());
         adminLogado.setNome("Admin Teste");
         adminLogado.setEmail("admin@teste.com");
-        adminLogado.setTipoUsuario("ADMIN");
+        adminLogado.setTipoUsuario(TipoUsuario.ADMIN);
 
         var auth = new UsernamePasswordAuthenticationToken(
                 adminLogado, null, List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));

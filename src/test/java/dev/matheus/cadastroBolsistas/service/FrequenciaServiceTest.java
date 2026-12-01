@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.service;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.dto.request.FrequenciaRequest;
 import dev.matheus.cadastroBolsistas.dto.response.ResumoHorasResponse;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
@@ -78,7 +79,7 @@ class FrequenciaServiceTest {
     @Test
     void exigirAcesso_admin_naoLancaNada() {
         Usuario admin = new Usuario();
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         assertDoesNotThrow(() -> frequenciaService.exigirAcesso(admin, UUID.randomUUID()));
     }
@@ -87,7 +88,7 @@ class FrequenciaServiceTest {
     void exigirAcesso_bolsistaVendoOutroBolsista_lancaPermissaoNegada() {
         Usuario logado = new Usuario();
         logado.setId(UUID.randomUUID());
-        logado.setTipoUsuario("BOLSISTA");
+        logado.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class, () -> frequenciaService.exigirAcesso(logado, UUID.randomUUID()));
     }
@@ -103,7 +104,7 @@ class FrequenciaServiceTest {
 
         Usuario outroBolsista = new Usuario();
         outroBolsista.setId(UUID.randomUUID());
-        outroBolsista.setTipoUsuario("BOLSISTA");
+        outroBolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class, () -> frequenciaService.buscarComPermissao(id, outroBolsista));
     }
@@ -114,7 +115,7 @@ class FrequenciaServiceTest {
         eu.setId(UUID.randomUUID());
         Usuario logado = new Usuario();
         logado.setId(eu.getId());
-        logado.setTipoUsuario("BOLSISTA");
+        logado.setTipoUsuario(TipoUsuario.BOLSISTA);
         when(bolsistaService.buscarOuFalhar(eu.getId())).thenReturn(eu);
         when(bolsistaService.buscarPorId(eu.getId())).thenReturn(eu);
 
@@ -129,7 +130,7 @@ class FrequenciaServiceTest {
     void registrar_professorSemInformarBolsista_lancaArgumentoInvalido() {
         Usuario prof = new Usuario();
         prof.setId(UUID.randomUUID());
-        prof.setTipoUsuario("PROFESSOR");
+        prof.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         FrequenciaRequest body = new FrequenciaRequest(null, LocalDate.of(2026, 9, 2), 4.0, "Testes", null);
 
@@ -147,7 +148,7 @@ class FrequenciaServiceTest {
 
         Usuario dono = new Usuario();
         dono.setId(bolsistaId);
-        dono.setTipoUsuario("BOLSISTA");
+        dono.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         FrequenciaRequest body = new FrequenciaRequest(null, LocalDate.of(2026, 9, 2), 6.0, "Revisao", "http://x");
         Frequencia salva = frequenciaService.atualizar("frq_1", body, dono);
@@ -168,7 +169,7 @@ class FrequenciaServiceTest {
 
         Usuario dono = new Usuario();
         dono.setId(bolsistaId);
-        dono.setTipoUsuario("BOLSISTA");
+        dono.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertSame(f, frequenciaService.buscarComPermissao(id, dono));
     }
@@ -178,7 +179,7 @@ class FrequenciaServiceTest {
         UUID bolsistaId = UUID.randomUUID();
         Usuario bolsistaLogado = new Usuario();
         bolsistaLogado.setId(bolsistaId);
-        bolsistaLogado.setTipoUsuario("BOLSISTA");
+        bolsistaLogado.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         LocalDate hoje = LocalDate.now();
         LocalDate mesPassado = hoje.minusMonths(1);
@@ -205,7 +206,7 @@ class FrequenciaServiceTest {
     void gerarCsv_paraAdmin_retornaCabecalhoELinhas() {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         Frequencia f = new Frequencia();
         f.setId(UUID.randomUUID());

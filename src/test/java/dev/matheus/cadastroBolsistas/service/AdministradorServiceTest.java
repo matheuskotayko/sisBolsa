@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.service;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.exceptions.LimiteAdminsAtingidoException;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.model.Administrador;
@@ -51,7 +52,7 @@ class AdministradorServiceTest {
     @Test
     void exigirPodeCriarAdmin_quandoNaoAdmin_lancaPermissaoNegada() {
         Usuario bolsista = new Usuario();
-        bolsista.setTipoUsuario("BOLSISTA");
+        bolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class, () -> service.exigirPodeCriarAdmin(bolsista));
     }
@@ -59,7 +60,7 @@ class AdministradorServiceTest {
     @Test
     void exigirPodeCriarAdmin_quandoLimiteAtingido_lancaLimiteAdminsAtingido() {
         Usuario admin = new Usuario();
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
         when(repository.countAtivos()).thenReturn(3);
 
         assertThrows(LimiteAdminsAtingidoException.class, () -> service.exigirPodeCriarAdmin(admin));
@@ -78,7 +79,7 @@ class AdministradorServiceTest {
     void desativar_quandoUnicoAdmin_lancaIllegalStateException() {
         UUID id = UUID.randomUUID();
         Usuario logado = new Usuario();
-        logado.setTipoUsuario("ADMIN");
+        logado.setTipoUsuario(TipoUsuario.ADMIN);
 
         Administrador admin = new Administrador();
         admin.setId(id);
@@ -94,7 +95,7 @@ class AdministradorServiceTest {
     void desativar_quandoUnicoAdmin_porPublicId_lancaIllegalStateException() {
         String publicId = "adm_12345678901234567890";
         Usuario logado = new Usuario();
-        logado.setTipoUsuario("ADMIN");
+        logado.setTipoUsuario(TipoUsuario.ADMIN);
 
         Administrador admin = new Administrador();
         admin.setPublicId(publicId);

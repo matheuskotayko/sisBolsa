@@ -6,6 +6,7 @@ import dev.matheus.cadastroBolsistas.dto.request.BolsistaRequest;
 import dev.matheus.cadastroBolsistas.dto.response.UsuarioResponse;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Cargo;
 import dev.matheus.cadastroBolsistas.model.Laboratorio;
@@ -222,7 +223,7 @@ public class BolsistaService {
         for (Bolsista b : lista) {
             UsuarioResponse r = UsuarioResponse.from(b);
             sb.append(String.join(",",
-                    String.valueOf(r.id()), CsvUtil.escapar(r.nome()), CsvUtil.escapar(r.email()), CsvUtil.escapar(r.tipoUsuario()),
+                    String.valueOf(r.id()), CsvUtil.escapar(r.nome()), CsvUtil.escapar(r.email()), CsvUtil.escapar(String.valueOf(r.tipoUsuario())),
                     CsvUtil.escapar(r.curso()), CsvUtil.escapar(r.matricula()), CsvUtil.escapar(r.cargo()),
                     CsvUtil.escapar(r.modalidadeBolsaDescricao()), CsvUtil.escapar(r.valorBolsa() != null ? String.format(java.util.Locale.US, "%.2f", r.valorBolsa()) : ""),
                     CsvUtil.escapar(r.dataInicioBolsa() != null ? r.dataInicioBolsa().toString() : ""),
@@ -301,7 +302,7 @@ public class BolsistaService {
         b.setValorBolsa(body.valorBolsa());
         b.setDataInicioBolsa(body.dataInicioBolsa());
         b.setDataFimBolsa(body.dataFimBolsa());
-        b.setTipoUsuario("BOLSISTA");
+        b.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         String labId = body.laboratorioId();
         if (labId != null && !labId.isBlank()) {

@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.repository;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Frequencia;
 import dev.matheus.cadastroBolsistas.model.Laboratorio;
@@ -102,6 +103,7 @@ public final class Filtros {
     }
 
     public static Specification<Bolsista> bolsista(String buscaNome, String buscaCurso, String tipo) {
+        TipoUsuario tipoFiltro = temTermo(tipo) ? tipoDe(tipo) : null;
         return (raiz, consulta, cb) -> {
             Path<Object> usuario = raiz.get("usuario");
             List<Predicate> ps = new ArrayList<>();
@@ -112,8 +114,8 @@ public final class Filtros {
             if (temTermo(buscaCurso)) {
                 ps.add(contem(raiz.get("curso"), buscaCurso, cb));
             }
-            if (temTermo(tipo)) {
-                ps.add(cb.equal(usuario.get("tipoUsuario"), tipo.trim().toUpperCase()));
+            if (tipoFiltro != null) {
+                ps.add(cb.equal(usuario.get("tipoUsuario"), tipoFiltro));
             }
             return cb.and(ps.toArray(new Predicate[0]));
         };
@@ -154,5 +156,14 @@ public final class Filtros {
             ps.add(cb.lessThanOrEqualTo(campo, fim));
         }
         return ps;
+    }
+
+    /* valor invalido vira 400 (IllegalArgumentException) em vez de estourar dentro da query */
+    private static TipoUsuario tipoDe(String tipo) {
+        try {
+            return TipoUsuario.valueOf(tipo.trim().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Tipo de usuario invalido: " + tipo);
+        }
     }
 }

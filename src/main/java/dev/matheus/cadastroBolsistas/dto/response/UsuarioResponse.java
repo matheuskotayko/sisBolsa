@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.dto.response;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -20,8 +21,8 @@ public record UsuarioResponse(
         @Schema(description = "E-mail de acesso institucional", example = "lucas.oliveira@aluno.sisbolsa.com")
         String email,
 
-        @Schema(description = "Tipo de perfil de acesso", example = "BOLSISTA", allowableValues = {"ADMIN", "PROFESSOR", "BOLSISTA"})
-        String tipoUsuario,
+        @Schema(description = "Tipo de perfil de acesso", example = "BOLSISTA")
+        TipoUsuario tipoUsuario,
 
         @Schema(description = "Indica se o cadastro está ativo no sistema", example = "true")
         boolean ativo,

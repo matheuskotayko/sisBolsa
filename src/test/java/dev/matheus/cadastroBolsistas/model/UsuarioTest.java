@@ -8,7 +8,7 @@ class UsuarioTest {
     @Test
     void usuarioComTipoAdmin_isAdminRetornaTrue() {
         Usuario u = new Usuario();
-        u.setTipoUsuario("ADMIN");
+        u.setTipoUsuario(TipoUsuario.ADMIN);
         assertTrue(u.isAdmin());
         assertFalse(u.isBolsista());
         assertFalse(u.isProfessor());
@@ -17,7 +17,7 @@ class UsuarioTest {
     @Test
     void usuarioComTipoBolsista_isBolsistaRetornaTrue() {
         Usuario u = new Usuario();
-        u.setTipoUsuario("BOLSISTA");
+        u.setTipoUsuario(TipoUsuario.BOLSISTA);
         assertTrue(u.isBolsista());
         assertFalse(u.isAdmin());
         assertFalse(u.isProfessor());
@@ -26,7 +26,7 @@ class UsuarioTest {
     @Test
     void usuarioComTipoProfessor_isProfessorRetornaTrue() {
         Usuario u = new Usuario();
-        u.setTipoUsuario("PROFESSOR");
+        u.setTipoUsuario(TipoUsuario.PROFESSOR);
         assertTrue(u.isProfessor());
         assertFalse(u.isAdmin());
         assertFalse(u.isBolsista());
@@ -36,21 +36,21 @@ class UsuarioTest {
     void administradorEntity_isAdminRetornaTrue() {
         Administrador admin = new Administrador();
         assertTrue(admin.isAdmin());
-        assertEquals("ADMIN", admin.getTipoUsuario());
+        assertEquals(TipoUsuario.ADMIN, admin.getTipoUsuario());
     }
 
     @Test
     void bolsistaEntity_isBolsistaRetornaTrue() {
         Bolsista b = new Bolsista();
         assertTrue(b.isBolsista());
-        assertEquals("BOLSISTA", b.getTipoUsuario());
+        assertEquals(TipoUsuario.BOLSISTA, b.getTipoUsuario());
     }
 
     @Test
     void professorEntity_isProfessorRetornaTrue() {
         Professor p = new Professor();
         assertTrue(p.isProfessor());
-        assertEquals("PROFESSOR", p.getTipoUsuario());
+        assertEquals(TipoUsuario.PROFESSOR, p.getTipoUsuario());
     }
 
     @Test

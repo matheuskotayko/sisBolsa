@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.service;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
@@ -36,7 +37,7 @@ class ProjetoServiceTest {
 
     private Usuario admin() {
         Usuario p = new Usuario();
-        p.setTipoUsuario("ADMIN");
+        p.setTipoUsuario(TipoUsuario.ADMIN);
         return p;
     }
 

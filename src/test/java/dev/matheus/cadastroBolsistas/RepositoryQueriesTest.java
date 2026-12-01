@@ -45,7 +45,7 @@ class RepositoryQueriesTest {
             bolsistas.findByProjetosPublicIdAndAtivoTrueOrderByNome("x");
             bolsistas.countByProjetos_IdAndAtivoTrue(id);
             bolsistas.countByLaboratorioIdAndAtivoTrue(id);
-            bolsistas.countByTipoUsuarioAndAtivoTrue("BOLSISTA");
+            bolsistas.countByTipoUsuarioAndAtivoTrue(dev.matheus.cadastroBolsistas.model.TipoUsuario.BOLSISTA);
             bolsistas.contarPorLaboratorios(java.util.List.of(id));
             bolsistas.contarPorProjetos(java.util.List.of(id));
             bolsistas.findAll(Filtros.bolsista("a", "a", "BOLSISTA"),

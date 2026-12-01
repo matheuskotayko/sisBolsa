@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.service;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import dev.matheus.cadastroBolsistas.repository.UsuarioRepository;
 import org.junit.jupiter.api.Test;
@@ -30,7 +31,7 @@ class AutenticacaoServiceTest {
         u.setEmail("a@a.com");
         u.setSenha("hash");
         u.setAtivo(true);
-        u.setTipoUsuario("PROFESSOR");
+        u.setTipoUsuario(TipoUsuario.PROFESSOR);
         when(usuarioRepository.findByEmailAndAtivoTrue("a@a.com")).thenReturn(Optional.of(u));
 
         UserDetails d = service.loadUserByUsername("a@a.com");

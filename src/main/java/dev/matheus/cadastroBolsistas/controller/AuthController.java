@@ -66,7 +66,7 @@ public class AuthController {
     public ResponseEntity<UsuarioResponse> login(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Credenciais de e-mail e senha", required = true)
                                                  @Valid @RequestBody LoginRequest body) {
         Usuario usuario = loginService.entrar(body.email(), body.senha());
-        String token = tokenServiceJWT.gerarToken(usuario.getEmail(), usuario.getTipoUsuario());
+        String token = tokenServiceJWT.gerarToken(usuario.getEmail(), usuario.getTipoUsuario().name());
         return ResponseEntity.ok()
                 .header("X-Auth-Token", token)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)

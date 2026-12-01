@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.controller;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.dto.request.BolsistaRequest;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Usuario;
@@ -56,7 +57,7 @@ class BolsistaControllerTest {
         adminLogado.setPublicId("usr_admin12345678901234");
         adminLogado.setNome("Admin Teste");
         adminLogado.setEmail("admin@teste.com");
-        adminLogado.setTipoUsuario("ADMIN");
+        adminLogado.setTipoUsuario(TipoUsuario.ADMIN);
 
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                 adminLogado, null, List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
@@ -110,7 +111,7 @@ class BolsistaControllerTest {
         b.setPublicId(publicId);
         b.setNome("Lucas Teste");
         b.setEmail("lucas@teste.com");
-        b.setTipoUsuario("BOLSISTA");
+        b.setTipoUsuario(TipoUsuario.BOLSISTA);
         b.setAtivo(true);
 
         when(bolsistaService.criar(any(BolsistaRequest.class), any(Usuario.class))).thenReturn(b);
@@ -145,7 +146,7 @@ class BolsistaControllerTest {
         b.setPublicId(publicId);
         b.setNome("Lucas Atualizado");
         b.setEmail("lucas@teste.com");
-        b.setTipoUsuario("BOLSISTA");
+        b.setTipoUsuario(TipoUsuario.BOLSISTA);
         b.setAtivo(true);
 
         when(bolsistaService.atualizar(eq(publicId), any(BolsistaRequest.class), any(Usuario.class))).thenReturn(b);

@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.controller;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Administrador;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import dev.matheus.cadastroBolsistas.infra.security.JwtAuthenticationFilter;
@@ -49,7 +50,7 @@ class AdministradorControllerTest {
         adminLogado.setPublicId("usr_admin12345678901234");
         adminLogado.setNome("Admin Teste");
         adminLogado.setEmail("admin@teste.com");
-        adminLogado.setTipoUsuario("ADMIN");
+        adminLogado.setTipoUsuario(TipoUsuario.ADMIN);
 
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                 adminLogado, null, List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));

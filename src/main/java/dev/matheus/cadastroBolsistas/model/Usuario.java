@@ -6,6 +6,8 @@ import lombok.Setter;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -44,7 +46,8 @@ public class Usuario implements UserDetails {
     private boolean ativo;
 
     @Column(name = "tipo_usuario")
-    private String tipoUsuario; // 'ADMIN', 'BOLSISTA', 'PROFESSOR'
+    @Enumerated(EnumType.STRING)
+    private TipoUsuario tipoUsuario;
 
     @Transient
     private String nomeLaboratorio;
@@ -53,7 +56,7 @@ public class Usuario implements UserDetails {
         this.publicId = PublicIdGenerator.generateUsuarioId();
     }
 
-    public Usuario(UUID id, String nome, String email, String senha, boolean ativo, String tipoUsuario, String nomeLaboratorio) {
+    public Usuario(UUID id, String nome, String email, String senha, boolean ativo, TipoUsuario tipoUsuario, String nomeLaboratorio) {
         this.id = id;
         this.publicId = PublicIdGenerator.generateUsuarioId();
         this.nome = nome;
@@ -74,7 +77,7 @@ public class Usuario implements UserDetails {
     /* contrato do spring security: o login e o e-mail, o papel vira a authority ROLE_<tipo> */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_" + tipoUsuario));
+        return List.of(new SimpleGrantedAuthority("ROLE_" + tipoUsuario.name()));
     }
 
     @Override
@@ -93,15 +96,15 @@ public class Usuario implements UserDetails {
     }
 
     public boolean isAdmin() {
-        return "ADMIN".equalsIgnoreCase(this.tipoUsuario);
+        return tipoUsuario == TipoUsuario.ADMIN;
     }
 
     public boolean isBolsista() {
-        return "BOLSISTA".equalsIgnoreCase(this.tipoUsuario);
+        return tipoUsuario == TipoUsuario.BOLSISTA;
     }
 
     public boolean isProfessor() {
-        return "PROFESSOR".equalsIgnoreCase(this.tipoUsuario);
+        return tipoUsuario == TipoUsuario.PROFESSOR;
     }
 
 }

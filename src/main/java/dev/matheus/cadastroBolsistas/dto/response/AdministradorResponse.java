@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.dto.response;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Administrador;
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -15,7 +16,7 @@ public record AdministradorResponse(
         String email,
 
         @Schema(description = "Tipo de perfil", example = "ADMIN")
-        String tipoUsuario,
+        TipoUsuario tipoUsuario,
 
         @Schema(description = "Cargo institucional", example = "Coordenador Geral de TI")
         String cargo,

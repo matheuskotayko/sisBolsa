@@ -2,6 +2,7 @@ package dev.matheus.cadastroBolsistas.service;
 
 import dev.matheus.cadastroBolsistas.exceptions.ContaBloqueadaException;
 import dev.matheus.cadastroBolsistas.exceptions.CredenciaisInvalidasException;
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import dev.matheus.cadastroBolsistas.repository.UsuarioRepository;
 import org.junit.jupiter.api.Test;
@@ -81,6 +82,7 @@ class LoginServiceTest {
     private void cadastrar(String email, String senhaCerta) {
         Usuario u = new Usuario();
         u.setEmail(email);
+        u.setTipoUsuario(TipoUsuario.BOLSISTA);
         lenient().when(authenticationManager.authenticate(any())).thenAnswer(i -> {
             var token = (UsernamePasswordAuthenticationToken) i.getArgument(0);
             if (!senhaCerta.equals(token.getCredentials())) {

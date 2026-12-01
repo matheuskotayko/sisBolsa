@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.controller;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.dto.request.LaboratorioRequest;
 import dev.matheus.cadastroBolsistas.dto.response.LaboratorioResponse;
 import dev.matheus.cadastroBolsistas.model.Laboratorio;
@@ -61,7 +62,7 @@ class LaboratorioControllerTest {
         adminLogado.setPublicId("adm_123");
         adminLogado.setNome("Admin Teste");
         adminLogado.setEmail("admin@teste.com");
-        adminLogado.setTipoUsuario("ADMIN");
+        adminLogado.setTipoUsuario(TipoUsuario.ADMIN);
         adminLogado.setAtivo(true);
 
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(

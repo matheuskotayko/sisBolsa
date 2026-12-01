@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.service;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.dto.request.BolsistaRequest;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
@@ -53,7 +54,7 @@ class BolsistaServiceTest {
     void podeGerenciar_adminSempreRetornaTrue() throws SQLException {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         Bolsista bolsista = new Bolsista();
         bolsista.setId(UUID.randomUUID());
@@ -69,7 +70,7 @@ class BolsistaServiceTest {
 
         Usuario professor = new Usuario();
         professor.setId(profId);
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         Bolsista bolsista = new Bolsista();
         bolsista.setId(UUID.randomUUID());
@@ -92,7 +93,7 @@ class BolsistaServiceTest {
 
         Usuario professor = new Usuario();
         professor.setId(profId);
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         Bolsista bolsista = new Bolsista();
         bolsista.setId(UUID.randomUUID());
@@ -112,7 +113,7 @@ class BolsistaServiceTest {
     void podeGerenciar_professorEBolsistaSemLaboratorio() throws SQLException {
         Usuario professor = new Usuario();
         professor.setId(UUID.randomUUID());
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         Bolsista bolsista = new Bolsista();
         bolsista.setId(UUID.randomUUID());
@@ -126,7 +127,7 @@ class BolsistaServiceTest {
     void podeGerenciar_bolsistaRetornaFalse() throws SQLException {
         Usuario bolsistaLogado = new Usuario();
         bolsistaLogado.setId(UUID.randomUUID());
-        bolsistaLogado.setTipoUsuario("BOLSISTA");
+        bolsistaLogado.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         Bolsista bolsistaAlvo = new Bolsista();
         bolsistaAlvo.setId(UUID.randomUUID());
@@ -148,7 +149,7 @@ class BolsistaServiceTest {
     void podeGerenciar_bolsistaAlvoNullRetornaFalse() throws SQLException {
         Usuario professor = new Usuario();
         professor.setId(UUID.randomUUID());
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         assertFalse(bolsistaService.podeGerenciar(professor, null));
         verifyNoInteractions(laboratorioRepository);
@@ -160,7 +161,7 @@ class BolsistaServiceTest {
         when(repository.findById(id)).thenReturn(Optional.empty());
 
         Usuario admin = new Usuario();
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         assertThrows(RecursoNaoEncontradoException.class,
                 () -> bolsistaService.buscarComPermissaoDeVisualizacao(id, admin));
@@ -175,7 +176,7 @@ class BolsistaServiceTest {
 
         Usuario logado = new Usuario();
         logado.setId(id);
-        logado.setTipoUsuario("BOLSISTA");
+        logado.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertSame(alvo, bolsistaService.buscarComPermissaoDeVisualizacao(id, logado));
         verifyNoInteractions(laboratorioRepository);
@@ -190,7 +191,7 @@ class BolsistaServiceTest {
 
         Usuario outroBolsista = new Usuario();
         outroBolsista.setId(UUID.randomUUID());
-        outroBolsista.setTipoUsuario("BOLSISTA");
+        outroBolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class,
                 () -> bolsistaService.buscarComPermissaoDeVisualizacao(id, outroBolsista));
@@ -205,7 +206,7 @@ class BolsistaServiceTest {
 
         Usuario logado = new Usuario();
         logado.setId(id);
-        logado.setTipoUsuario("BOLSISTA");
+        logado.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertSame(alvo, bolsistaService.buscarComPermissaoDeEdicao(id, logado));
     }
@@ -219,7 +220,7 @@ class BolsistaServiceTest {
 
         Usuario outroBolsista = new Usuario();
         outroBolsista.setId(UUID.randomUUID());
-        outroBolsista.setTipoUsuario("BOLSISTA");
+        outroBolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class,
                 () -> bolsistaService.buscarComPermissaoDeEdicao(id, outroBolsista));
@@ -234,7 +235,7 @@ class BolsistaServiceTest {
 
         Usuario logado = new Usuario();
         logado.setId(id);
-        logado.setTipoUsuario("BOLSISTA");
+        logado.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class,
                 () -> bolsistaService.buscarComPermissaoDeExclusao(id, logado));
@@ -248,7 +249,7 @@ class BolsistaServiceTest {
         when(repository.findById(id)).thenReturn(Optional.of(alvo));
 
         Usuario admin = new Usuario();
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         assertSame(alvo, bolsistaService.buscarComPermissaoDeExclusao(id, admin));
     }
@@ -256,7 +257,7 @@ class BolsistaServiceTest {
     @Test
     void exigirPodeCadastrarUsuario_bolsista_lancaPermissaoNegada() {
         Usuario bolsista = new Usuario();
-        bolsista.setTipoUsuario("BOLSISTA");
+        bolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class, () -> bolsistaService.exigirPodeCadastrarUsuario(bolsista));
     }
@@ -264,7 +265,7 @@ class BolsistaServiceTest {
     @Test
     void exigirPodeCadastrarUsuario_professor_naoLancaNada() {
         Usuario professor = new Usuario();
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         assertDoesNotThrow(() -> bolsistaService.exigirPodeCadastrarUsuario(professor));
     }
@@ -272,7 +273,7 @@ class BolsistaServiceTest {
     @Test
     void exigirPodeExportarUsuarios_bolsista_lancaPermissaoNegada() {
         Usuario bolsista = new Usuario();
-        bolsista.setTipoUsuario("BOLSISTA");
+        bolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertThrows(PermissaoNegadaException.class, () -> bolsistaService.exigirPodeExportarUsuarios(bolsista));
     }
@@ -327,7 +328,7 @@ class BolsistaServiceTest {
 
         Usuario logado = new Usuario();
         logado.setId(UUID.randomUUID());
-        logado.setTipoUsuario("PROFESSOR");
+        logado.setTipoUsuario(TipoUsuario.PROFESSOR);
         when(laboratorioService.podeGerenciar(logado, labId)).thenReturn(false);
 
         Bolsista b = new Bolsista();
@@ -347,7 +348,7 @@ class BolsistaServiceTest {
 
         Usuario logado = new Usuario();
         logado.setId(UUID.randomUUID());
-        logado.setTipoUsuario("PROFESSOR");
+        logado.setTipoUsuario(TipoUsuario.PROFESSOR);
         when(laboratorioService.podeGerenciar(logado, labId)).thenReturn(true);
 
         Bolsista b = new Bolsista();
@@ -357,7 +358,7 @@ class BolsistaServiceTest {
 
         assertEquals(labId, b.getLaboratorioId());
         assertEquals("Engenharia", b.getCurso());
-        assertEquals("BOLSISTA", b.getTipoUsuario());
+        assertEquals(TipoUsuario.BOLSISTA, b.getTipoUsuario());
     }
 
     @Test
@@ -385,7 +386,7 @@ class BolsistaServiceTest {
     void criar_validaSenhaCriptografaEInsere() {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         BolsistaRequest req = new BolsistaRequest("Lucas", "lucas@teste.com", "senha123", null, "Engenharia",
                 "2024001", null, null, null, "BOLSISTA", null, null, null, null, null);
@@ -405,7 +406,7 @@ class BolsistaServiceTest {
     void atualizar_comSenhaNova_criptografaEAtualiza() {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         UUID id = UUID.randomUUID();
         Bolsista existente = new Bolsista();
@@ -431,7 +432,7 @@ class BolsistaServiceTest {
     void atualizar_semSenhaNova_mantemSenhaAtual() {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         UUID id = UUID.randomUUID();
         Bolsista existente = new Bolsista();
@@ -457,13 +458,13 @@ class BolsistaServiceTest {
     void gerarCsv_paraAdmin_retornaLinhasFormatadas() {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         Bolsista b = new Bolsista();
         b.setId(UUID.randomUUID());
         b.setNome("Lucas");
         b.setEmail("lucas@teste.com");
-        b.setTipoUsuario("BOLSISTA");
+        b.setTipoUsuario(TipoUsuario.BOLSISTA);
         b.setCurso("Computação");
         b.setAtivo(true);
 

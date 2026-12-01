@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.controller;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.exceptions.LimiteAdminsAtingidoException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.exceptions.ContaBloqueadaException;
@@ -96,7 +97,7 @@ class AuthControllerTest {
     @BeforeEach
     void setUp() {
         usuarioLogado = new Usuario(USUARIO_ID, "Thiago Rocha", "thiago@teste.com",
-                passwordEncoder.encode(SENHA_ATUAL), true, "BOLSISTA", null);
+                passwordEncoder.encode(SENHA_ATUAL), true, TipoUsuario.BOLSISTA, null);
     }
 
     @AfterEach
@@ -147,6 +148,7 @@ class AuthControllerTest {
         Usuario u = new Usuario();
         u.setEmail("thiago@teste.com");
         u.setSenha("hash-secreto");
+        u.setTipoUsuario(TipoUsuario.BOLSISTA);
         when(loginService.entrar(any(), any())).thenReturn(u);
         when(tokenServiceJWT.gerarToken(any(), any())).thenReturn("t");
 
@@ -195,7 +197,7 @@ class AuthControllerTest {
     void login_comEspacosNoEmail_normalizaComTrim() throws Exception {
         Usuario u = new Usuario();
         u.setEmail("thiago@teste.com");
-        u.setTipoUsuario("BOLSISTA");
+        u.setTipoUsuario(TipoUsuario.BOLSISTA);
         when(loginService.entrar("thiago@teste.com", "12345678")).thenReturn(u);
         when(tokenServiceJWT.gerarToken("thiago@teste.com", "BOLSISTA")).thenReturn("token-fake");
 
@@ -308,7 +310,7 @@ class AuthControllerTest {
         u.setId(UUID.randomUUID());
         u.setNome("Novo Admin");
         u.setEmail("novo@teste.com");
-        u.setTipoUsuario("ADMIN");
+        u.setTipoUsuario(TipoUsuario.ADMIN);
 
         Administrador adminCriado = new Administrador();
         adminCriado.setUsuario(u);

@@ -45,7 +45,7 @@ public class Administrador {
     public Administrador() {
         this.publicId = PublicIdGenerator.generateAdministradorId();
         this.usuario = new Usuario();
-        this.usuario.setTipoUsuario("ADMIN");
+        this.usuario.setTipoUsuario(TipoUsuario.ADMIN);
         this.usuario.setAtivo(true);
     }
 
@@ -54,7 +54,7 @@ public class Administrador {
         this.publicId = PublicIdGenerator.generateAdministradorId();
         this.usuario = usuario;
         if (this.usuario != null) {
-            this.usuario.setTipoUsuario("ADMIN");
+            this.usuario.setTipoUsuario(TipoUsuario.ADMIN);
         }
         this.cargo = cargo;
         this.telefone = telefone;
@@ -101,7 +101,7 @@ public class Administrador {
 
 
 
-    public String getTipoUsuario() { return "ADMIN"; }
+    public TipoUsuario getTipoUsuario() { return TipoUsuario.ADMIN; }
     public boolean isAdmin() { return true; }
     public boolean isProfessor() { return false; }
     public boolean isBolsista() { return false; }
@@ -109,7 +109,7 @@ public class Administrador {
     private void garantirUsuario() {
         if (this.usuario == null) {
             this.usuario = new Usuario();
-            this.usuario.setTipoUsuario("ADMIN");
+            this.usuario.setTipoUsuario(TipoUsuario.ADMIN);
             this.usuario.setAtivo(true);
             if (this.id != null) {
                 this.usuario.setId(this.id);

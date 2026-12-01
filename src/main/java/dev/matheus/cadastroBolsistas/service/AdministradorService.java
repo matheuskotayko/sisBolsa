@@ -7,6 +7,7 @@ import dev.matheus.cadastroBolsistas.exceptions.LimiteAdminsAtingidoException;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.model.Administrador;
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import dev.matheus.cadastroBolsistas.repository.AdministradorRepository;
 import dev.matheus.cadastroBolsistas.repository.UsuarioRepository;
@@ -211,7 +212,7 @@ public class AdministradorService {
         u.setNome(StringUtil.limpar(nome));
         u.setEmail(email);
         u.setSenha(senhaHash);
-        u.setTipoUsuario("ADMIN");
+        u.setTipoUsuario(TipoUsuario.ADMIN);
         u.setAtivo(true);
 
         Administrador admin = new Administrador();

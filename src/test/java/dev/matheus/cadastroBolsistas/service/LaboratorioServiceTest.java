@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.service;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.model.Laboratorio;
@@ -41,7 +42,7 @@ class LaboratorioServiceTest {
     void podeGerenciar_adminSempreRetornaTrue() throws SQLException {
         Usuario admin = new Usuario();
         admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         assertTrue(laboratorioService.podeGerenciar(admin, UUID.randomUUID()));
         verifyNoInteractions(repository);
@@ -54,7 +55,7 @@ class LaboratorioServiceTest {
 
         Usuario professor = new Usuario();
         professor.setId(profId);
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         Laboratorio lab = new Laboratorio();
         lab.setId(labId);
@@ -73,7 +74,7 @@ class LaboratorioServiceTest {
 
         Usuario professor = new Usuario();
         professor.setId(profId);
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         Laboratorio lab = new Laboratorio();
         lab.setId(labId);
@@ -92,7 +93,7 @@ class LaboratorioServiceTest {
 
         Usuario professor = new Usuario();
         professor.setId(profId);
-        professor.setTipoUsuario("PROFESSOR");
+        professor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         when(repository.findById(labId)).thenReturn(Optional.empty());
 
@@ -104,7 +105,7 @@ class LaboratorioServiceTest {
     void podeGerenciar_bolsistaRetornaFalse() throws SQLException {
         Usuario bolsista = new Usuario();
         bolsista.setId(UUID.randomUUID());
-        bolsista.setTipoUsuario("BOLSISTA");
+        bolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
 
         assertFalse(laboratorioService.podeGerenciar(bolsista, UUID.randomUUID()));
         verifyNoInteractions(repository);
@@ -201,7 +202,7 @@ class LaboratorioServiceTest {
         when(bolsistaRepository.contarPorLaboratorios(any())).thenReturn(List.of(deA));
 
         Usuario admin = new Usuario();
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
         var pagina = laboratorioService.listar(admin, null, org.springframework.data.domain.PageRequest.of(0, 10));
 
         assertEquals(50.0, pagina.getContent().get(0).percentualOcupacao());
@@ -222,7 +223,7 @@ class LaboratorioServiceTest {
 
         Usuario outroProfessor = new Usuario();
         outroProfessor.setId(UUID.randomUUID());
-        outroProfessor.setTipoUsuario("PROFESSOR");
+        outroProfessor.setTipoUsuario(TipoUsuario.PROFESSOR);
 
         assertThrows(PermissaoNegadaException.class, () -> laboratorioService.buscarExigindoGerencia(id, outroProfessor));
     }
@@ -237,7 +238,7 @@ class LaboratorioServiceTest {
         when(projetoRepository.findByLaboratorioIdAndAtivoTrueOrderByNome(id)).thenReturn(List.of());
 
         Usuario admin = new Usuario();
-        admin.setTipoUsuario("ADMIN");
+        admin.setTipoUsuario(TipoUsuario.ADMIN);
 
         assertSame(lab, laboratorioService.buscarExigindoGerencia(id, admin));
     }

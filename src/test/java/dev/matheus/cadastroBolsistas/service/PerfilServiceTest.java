@@ -2,6 +2,7 @@ package dev.matheus.cadastroBolsistas.service;
 
 import dev.matheus.cadastroBolsistas.dto.request.PerfilRequest;
 import dev.matheus.cadastroBolsistas.dto.response.UsuarioResponse;
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Administrador;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Professor;
@@ -31,7 +32,7 @@ class PerfilServiceTest {
     @Mock private PasswordEncoder passwordEncoder;
     @InjectMocks private PerfilService service;
 
-    private Usuario usuario(String tipo) {
+    private Usuario usuario(TipoUsuario tipo) {
         Usuario u = new Usuario(UUID.randomUUID(), "Nome", "n@teste.com", "hashAtual", true, tipo, null);
         return u;
     }
@@ -42,7 +43,7 @@ class PerfilServiceTest {
 
     @Test
     void atualizar_bolsistaSemTrocarSenha_gravaDadosEMantemHash() {
-        Usuario logado = usuario("BOLSISTA");
+        Usuario logado = usuario(TipoUsuario.BOLSISTA);
         Bolsista b = new Bolsista(logado.getId(), logado);
         when(bolsistaService.buscarOuFalhar(logado.getId())).thenReturn(b);
 
@@ -58,7 +59,7 @@ class PerfilServiceTest {
 
     @Test
     void atualizar_professor_persistePeloServicoDeProfessor() {
-        Usuario logado = usuario("PROFESSOR");
+        Usuario logado = usuario(TipoUsuario.PROFESSOR);
         Professor p = new Professor(logado.getId(), logado);
         when(professorService.buscarOuFalhar(logado.getId())).thenReturn(p);
 
@@ -70,7 +71,7 @@ class PerfilServiceTest {
 
     @Test
     void atualizar_admin_persistePeloServicoDeAdministrador() {
-        Usuario logado = usuario("ADMIN");
+        Usuario logado = usuario(TipoUsuario.ADMIN);
         Administrador a = new Administrador();
         a.setId(logado.getId());
         a.setUsuario(logado);
@@ -84,7 +85,7 @@ class PerfilServiceTest {
 
     @Test
     void atualizar_comSenhaAtualCorreta_gravaNovoHash() {
-        Usuario logado = usuario("BOLSISTA");
+        Usuario logado = usuario(TipoUsuario.BOLSISTA);
         Bolsista b = new Bolsista(logado.getId(), logado);
         when(bolsistaService.buscarOuFalhar(logado.getId())).thenReturn(b);
         when(passwordEncoder.matches("senha123", "hashAtual")).thenReturn(true);
@@ -98,7 +99,7 @@ class PerfilServiceTest {
 
     @Test
     void atualizar_comSenhaAtualErrada_lancaENaoSalva() {
-        Usuario logado = usuario("BOLSISTA");
+        Usuario logado = usuario(TipoUsuario.BOLSISTA);
         when(passwordEncoder.matches("errada", "hashAtual")).thenReturn(false);
 
         assertThrows(IllegalArgumentException.class, () ->

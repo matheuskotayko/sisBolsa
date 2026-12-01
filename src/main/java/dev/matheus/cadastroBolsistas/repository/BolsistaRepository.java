@@ -1,5 +1,6 @@
 package dev.matheus.cadastroBolsistas.repository;
 
+import dev.matheus.cadastroBolsistas.model.TipoUsuario;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -58,5 +59,5 @@ public interface BolsistaRepository extends JpaRepository<Bolsista, UUID>, JpaSp
     int countByLaboratorioIdAndAtivoTrue(@Param("laboratorioId") UUID laboratorioId);
 
     @Query("SELECT COUNT(b) FROM Bolsista b WHERE b.usuario.tipoUsuario = :tipoUsuario AND b.usuario.ativo = true")
-    int countByTipoUsuarioAndAtivoTrue(@Param("tipoUsuario") String tipoUsuario);
+    int countByTipoUsuarioAndAtivoTrue(@Param("tipoUsuario") TipoUsuario tipoUsuario);
 }
