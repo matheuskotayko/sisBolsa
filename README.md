@@ -8,9 +8,9 @@ Projeto da disciplina de Programação Orientada a Objetos para Web II (UFSM). S
 
 - **Cada perfil enxerga só o que é seu.** `ADMIN`, `PROFESSOR` e `BOLSISTA` têm papéis distintos: o professor mexe no laboratório que coordena e o bolsista só no próprio cadastro e nas próprias horas.
 - **Login protegido contra força bruta.** Cinco falhas seguidas bloqueiam o e-mail por 5 minutos (`LoginService`).
-- **Banco versionado.** O schema é dono do Flyway (`db/migration`, V1 a V15) e o Hibernate só valida (`ddl-auto: validate`), então entidade e tabela não saem de sincronia sem alguém notar.
+- **Banco versionado.** O schema é dono do Flyway (`db/migration`, V1 a V19) e o Hibernate só valida (`ddl-auto: validate`), então entidade e tabela não saem de sincronia sem alguém notar.
 - **Comprovante oficial em PDF.** O endpoint `/frequencia/comprovante-pdf` gera um A4 com o resumo do bolsista, as horas apontadas e os campos de assinatura.
-- **API documentada e testável.** Swagger UI, OpenAPI e duas coleções Postman, uma delas só com casos negativos (400, 401, 403, 404, 409 e 429).
+- **API documentada e testável.** Swagger UI, OpenAPI e uma coleção Postman com o fluxo comum e os casos negativos (400, 401, 403, 404, 409 e 429).
 
 ## Como funciona
 
@@ -20,7 +20,7 @@ cliente ──► JwtAuthenticationFilter ──► Controller ──► Service
                                                         permissões)   JPA)            Flyway)
 ```
 
-O login passa pelo `AuthenticationManager` do Spring Security, que consulta o `AutenticacaoService` (`UserDetailsService`) e compara a senha com BCrypt. A resposta traz o JWT no header `Authorization: Bearer ...`. A API é stateless: cada requisição é autenticada só pelo token. Regras que dependem do dado (por exemplo, "professor só edita o próprio laboratório") ficam nos services. Erros saem em JSON `{"mensagem": ...}` pelo `ApiExceptionHandler`, e erros de validação saem como lista `[{campo, mensagem}]`.
+O login passa pelo `AuthenticationManager` do Spring Security, que consulta o `AutenticacaoService` (`UserDetailsService`) e compara a senha com BCrypt. A resposta traz o JWT no campo `token`. A API é stateless: cada requisição é autenticada só pelo token. Regras que dependem do dado (por exemplo, "professor só edita o próprio laboratório") ficam nos services. Erros saem em JSON `{"mensagem": ...}` pelo `ApiExceptionHandler`, e erros de validação saem como lista `[{campo, mensagem}]`.
 
 ## Recursos da API
 
@@ -56,7 +56,7 @@ curl -i -X POST http://localhost:8080/api/v1/auth/login \
   -d '{"email":"admin@sisbolsa.com","senha":"12345678"}'
 ```
 
-O token vem no header `Authorization`. Para usá-lo, mande `Authorization: Bearer <token>` nas demais chamadas.
+O token vem no campo `token` da resposta. Para usá-lo, mande `Authorization: Bearer <token>` nas demais chamadas.
 
 Contas de exemplo do seed (todas com senha `12345678`):
 
@@ -110,7 +110,7 @@ src/main/java/dev/matheus/cadastroBolsistas/
 ├── exceptions/   exceções de domínio e ApiExceptionHandler
 ├── infra/        SecurityConfig, OpenApiConfig e security/ (TokenServiceJWT, JwtAuthenticationFilter)
 └── common/       gerador de ids públicos
-src/main/resources/db/migration/   migrations Flyway (V1..V15)
+src/main/resources/db/migration/   migrations Flyway (V1..V19)
 ```
 
 O modelo de dados está em [`docs/images/er-model.png`](docs/images/er-model.png) (entidade-relacionamento) e [`docs/images/model.png`](docs/images/model.png) (modelo lógico), feitos para a modelagem do projeto.
@@ -123,7 +123,7 @@ O modelo de dados está em [`docs/images/er-model.png`](docs/images/er-model.png
 
 ## Testes
 
-A suíte tem 215 testes (unitários, controllers com MockMvc e consultas reais de repositório). Os de repositório precisam do banco no ar:
+A suíte tem 211 testes (unitários, controllers com MockMvc e consultas reais de repositório). Os de repositório precisam do banco no ar:
 
 ```bash
 docker compose up -d db
