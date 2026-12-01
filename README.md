@@ -109,7 +109,7 @@ src/main/java/dev/matheus/cadastroBolsistas/
 ├── dto/          request/ (entrada validada) e response/ (saída)
 ├── exceptions/   exceções de domínio e ApiExceptionHandler
 ├── infra/        SecurityConfig e security/ (TokenServiceJWT, JwtAuthenticationFilter)
-└── common/       utilitários (ids públicos, download de PDF, OpenAPI)
+└── common/       utilitários (ids públicos, OpenAPI)
 src/main/resources/db/migration/   migrations Flyway (V1..V15)
 ```
 

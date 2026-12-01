@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.controller;
 
-import dev.matheus.cadastroBolsistas.common.ArquivoDownloadUtil;
 import dev.matheus.cadastroBolsistas.dto.response.ComprovanteResponse;
 import dev.matheus.cadastroBolsistas.dto.response.ErroResponse;
 import dev.matheus.cadastroBolsistas.dto.request.FrequenciaRequest;
@@ -28,6 +27,10 @@ import jakarta.validation.Valid;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import java.nio.charset.StandardCharsets;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -95,7 +98,12 @@ public class FrequenciaController {
             @Parameter(description = "Data final de referência") @RequestParam(required = false) LocalDate dataFim,
             @AuthenticationPrincipal Usuario usuario) {
         ComprovanteResponse comprovante = comprovantePdfService.emitir(usuario, bolsistaId, dataInicio, dataFim);
-        return ArquivoDownloadUtil.pdf(comprovante.nomeArquivo(), comprovante.conteudo());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline()
+                        .filename(comprovante.nomeArquivo(), StandardCharsets.UTF_8)
+                        .build().toString())
+                .body(comprovante.conteudo());
     }
 
     @Operation(summary = "Buscar frequência por ID", description = "Retorna um apontamento de frequência individual pelo identificador público (ex: frq_...).")

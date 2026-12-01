@@ -14,6 +14,7 @@ import dev.matheus.cadastroBolsistas.service.LaboratorioService;
 import dev.matheus.cadastroBolsistas.service.ProfessorService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import dev.matheus.cadastroBolsistas.dto.response.ComprovanteResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -178,5 +179,20 @@ class FrequenciaControllerTest {
                 .andExpect(status().isBadRequest());
 
         verify(frequenciaService, never()).registrar(any(Usuario.class), any(FrequenciaRequest.class));
+    }
+
+    @Test
+    void comprovantePdf_devolvePdfInlineComNomeCodificado() throws Exception {
+        byte[] pdf = {37, 80, 68, 70};
+        when(comprovantePdfService.emitir(any(Usuario.class), any(), any(), any()))
+                .thenReturn(new ComprovanteResponse("comprovante_frequencia_São José.pdf", pdf));
+
+        mockMvc.perform(get("/api/v1/frequencia/comprovante-pdf"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", "application/pdf"))
+                .andExpect(header().string("Content-Disposition",
+                        "inline; filename=\"comprovante_frequencia_São José.pdf\"; "
+                                + "filename*=UTF-8''comprovante_frequencia_S%C3%A3o%20Jos%C3%A9.pdf"))
+                .andExpect(content().bytes(pdf));
     }
 }
