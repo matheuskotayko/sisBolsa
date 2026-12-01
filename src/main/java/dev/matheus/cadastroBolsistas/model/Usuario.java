@@ -16,6 +16,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -48,6 +49,7 @@ public class Usuario implements UserDetails {
     private String nome;
 
     @NotNull(message = "E-mail e obrigatorio.")
+    @Email(message = "Informe um e-mail valido.")
     private String email;
 
     @NotNull(message = "Senha e obrigatoria.")
