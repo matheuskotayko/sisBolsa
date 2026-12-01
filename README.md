@@ -123,7 +123,7 @@ O modelo de dados está em [`docs/images/er-model.png`](docs/images/er-model.png
 
 ## Testes
 
-A suíte tem 211 testes (unitários, controllers com MockMvc e consultas reais de repositório). Os de repositório precisam do banco no ar:
+A suíte tem 212 testes (unitários, controllers com MockMvc e consultas reais de repositório). Os de repositório precisam do banco no ar:
 
 ```bash
 docker compose up -d db
