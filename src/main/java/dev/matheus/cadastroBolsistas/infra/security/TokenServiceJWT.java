@@ -20,7 +20,8 @@ import java.util.Date;
 @Service
 public class TokenServiceJWT {
 
-    private static final String CLAIM_TIPO = "tipo";
+    private static final String ISSUER = "API SisBolsa";
+    private static final String CLAIM_ROLE = "ROLE";
 
     private final SecretKey chave;
     private final long expiracaoMinutos;
@@ -34,8 +35,9 @@ public class TokenServiceJWT {
     public String gerarToken(String email, String tipoUsuario) {
         Instant agora = Instant.now();
         return Jwts.builder()
+                .issuer(ISSUER)
                 .subject(email)
-                .claim(CLAIM_TIPO, tipoUsuario)
+                .claim(CLAIM_ROLE, tipoUsuario)
                 .issuedAt(Date.from(agora))
                 .expiration(Date.from(agora.plusSeconds(expiracaoMinutos * 60)))
                 .signWith(chave)
@@ -50,6 +52,7 @@ public class TokenServiceJWT {
         try {
             return Jwts.parser()
                     .verifyWith(chave)
+                    .requireIssuer(ISSUER)
                     .build()
                     .parseSignedClaims(token)
                     .getPayload();
