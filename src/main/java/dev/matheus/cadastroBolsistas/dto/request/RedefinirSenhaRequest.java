@@ -24,6 +24,14 @@ public record RedefinirSenhaRequest(
         @NotBlank(message = "A nova senha e a confirmacao nao conferem.")
         @Schema(description = "Confirmação da nova senha", example = "NovaSenha@2026", requiredMode = Schema.RequiredMode.REQUIRED)
         String confirmaSenha) {
+
+    public RedefinirSenhaRequest {
+        email = email != null ? email.trim() : null;
+        codigo = codigo != null ? codigo.trim() : null;
+        novaSenha = novaSenha != null ? novaSenha.trim() : null;
+        confirmaSenha = confirmaSenha != null ? confirmaSenha.trim() : null;
+    }
+
     @JsonIgnore
     @Schema(hidden = true)
     @AssertTrue(message = "A nova senha e a confirmacao nao conferem.")

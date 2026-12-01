@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.service;
 
-import dev.matheus.cadastroBolsistas.common.StringUtil;
 import dev.matheus.cadastroBolsistas.dto.request.ProfessorRequest;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.model.Laboratorio;
@@ -14,6 +13,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
@@ -147,7 +147,7 @@ public class ProfessorService {
         validarSenha(body.senha(), true);
         Professor p = new Professor();
         aplicarComuns(p, body);
-        if (passwordEncoder != null && !StringUtil.estaVazio(body.senha())) {
+        if (passwordEncoder != null && StringUtils.hasText(body.senha())) {
             p.setSenha(passwordEncoder.encode(body.senha()));
         }
         inserir(p);
@@ -159,7 +159,7 @@ public class ProfessorService {
         validarSenha(body.senha(), false);
         Professor p = buscarOuFalhar(id);
         aplicarComuns(p, body);
-        if (passwordEncoder != null && !StringUtil.estaVazio(body.senha())) {
+        if (passwordEncoder != null && StringUtils.hasText(body.senha())) {
             p.setSenha(passwordEncoder.encode(body.senha()));
         }
         atualizar(p);
@@ -169,7 +169,7 @@ public class ProfessorService {
 
     /** tamanho minimo fica no @Size do request; aqui so a obrigatoriedade no cadastro. */
     public void validarSenha(String senha, boolean exigirSenha) {
-        if (exigirSenha && StringUtil.estaVazio(senha)) {
+        if (exigirSenha && !StringUtils.hasText(senha)) {
             throw new IllegalArgumentException("Senha e obrigatoria.");
         }
     }

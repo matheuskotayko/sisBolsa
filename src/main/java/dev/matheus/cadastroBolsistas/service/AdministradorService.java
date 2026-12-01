@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.service;
 
-import dev.matheus.cadastroBolsistas.common.StringUtil;
 import dev.matheus.cadastroBolsistas.dto.request.AdministradorRequest;
 import dev.matheus.cadastroBolsistas.dto.response.AdministradorResponse;
 import dev.matheus.cadastroBolsistas.exceptions.LimiteAdminsAtingidoException;
@@ -102,14 +101,13 @@ public class AdministradorService {
     public Administrador criarAdminAutocadastro(String nome, String email, String senha) {
         exigirVagaParaNovoAdmin();
 
-        String emailLimpo = StringUtil.limpar(email);
-        if (usuarioRepository.existsByEmail(emailLimpo)) {
+        if (usuarioRepository.existsByEmail(email)) {
             throw new DataIntegrityViolationException("duplicate key value violates unique constraint uk_usuario_email");
         }
 
         Administrador admin = construirAdministrador(
                 nome,
-                emailLimpo,
+                email,
                 passwordEncoder.encode(senha),
                 "Administrador Geral",
                 null
@@ -140,7 +138,7 @@ public class AdministradorService {
             throw new PermissaoNegadaException("Requer perfil de administrador.");
         }
 
-        String novoEmail = StringUtil.limpar(body.email());
+        String novoEmail = body.email();
 
         if (!Objects.equals(admin.getEmail(), novoEmail)) {
             usuarioRepository.findByEmail(novoEmail).ifPresent(outro -> {
@@ -151,7 +149,7 @@ public class AdministradorService {
             admin.setEmail(novoEmail);
         }
 
-        admin.setNome(StringUtil.limpar(body.nome()));
+        admin.setNome(body.nome());
         admin.setCargo(body.cargo());
         admin.setTelefone(body.telefone());
 
@@ -186,7 +184,7 @@ public class AdministradorService {
     }
 
     private Administrador salvarNovo(AdministradorRequest body) {
-        String email = StringUtil.limpar(body.email());
+        String email = body.email();
         if (usuarioRepository.existsByEmail(email)) {
             throw new DataIntegrityViolationException("duplicate key value violates unique constraint uk_usuario_email");
         }
@@ -209,7 +207,7 @@ public class AdministradorService {
     private Administrador construirAdministrador(String nome, String email, String senhaHash,
                                                 String cargo, String telefone) {
         Usuario u = new Usuario();
-        u.setNome(StringUtil.limpar(nome));
+        u.setNome(nome);
         u.setEmail(email);
         u.setSenha(senhaHash);
         u.setTipoUsuario(TipoUsuario.ADMIN);

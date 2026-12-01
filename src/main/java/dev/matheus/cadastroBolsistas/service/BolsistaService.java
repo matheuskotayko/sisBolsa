@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.service;
 
-import dev.matheus.cadastroBolsistas.common.StringUtil;
 import dev.matheus.cadastroBolsistas.dto.request.BolsistaRequest;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
@@ -20,6 +19,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
@@ -199,7 +199,7 @@ public class BolsistaService {
         String senhaAtual = b.getSenha();
         aplicarComuns(b, body);
         aplicarCamposDeBolsista(b, body, logado);
-        b.setSenha(StringUtil.estaVazio(body.senha()) ? senhaAtual : passwordEncoder.encode(body.senha()));
+        b.setSenha(StringUtils.hasText(body.senha()) ? passwordEncoder.encode(body.senha()) : senhaAtual);
         atualizar(b);
         return b;
     }
@@ -214,7 +214,7 @@ public class BolsistaService {
 
     /** tamanho minimo fica no @Size do request; aqui so a obrigatoriedade no cadastro. */
     public void validarSenha(String senha, boolean exigirSenha) {
-        if (exigirSenha && StringUtil.estaVazio(senha)) {
+        if (exigirSenha && !StringUtils.hasText(senha)) {
             throw new IllegalArgumentException("Senha e obrigatoria.");
         }
     }

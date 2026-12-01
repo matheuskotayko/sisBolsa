@@ -34,7 +34,7 @@ public record FrequenciaRequest(
         @Schema(description = "Link para o entregável ou pull request referente às atividades", example = "https://github.com/lab-lsi/nlp-medico/pull/42", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String linkComprovante) {
 
-    /** Normaliza campos de texto livre com trim, eliminando necessidade de StringUtil.limpar() no controller. */
+    /** Normaliza campos de texto livre com trim, antes da Bean Validation. */
     public FrequenciaRequest {
         descricao = descricao != null ? descricao.trim() : null;
         linkComprovante = linkComprovante != null ? linkComprovante.trim() : null;

@@ -27,8 +27,10 @@ public record AdministradorRequest(
         @Schema(description = "Telefone de contato", example = "(55) 99999-1234")
         String telefone
 ) {
-    /** senha em branco = nao alterar; vira null para o @Size ignorar. */
+    /** trim no nome e e-mail; senha em branco = nao alterar (vira null para o @Size ignorar). */
     public AdministradorRequest {
+        nome = nome != null ? nome.trim() : null;
+        email = email != null ? email.trim() : null;
         senha = (senha != null && !senha.isBlank()) ? senha.trim() : null;
     }
 }

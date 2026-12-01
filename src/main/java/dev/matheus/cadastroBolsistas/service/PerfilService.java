@@ -6,9 +6,9 @@ import dev.matheus.cadastroBolsistas.model.Administrador;
 import dev.matheus.cadastroBolsistas.model.Bolsista;
 import dev.matheus.cadastroBolsistas.model.Professor;
 import dev.matheus.cadastroBolsistas.model.Usuario;
-import dev.matheus.cadastroBolsistas.common.StringUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.transaction.annotation.Transactional;
 
 /** edicao do proprio perfil: mesma regra para os tres perfis, so muda quem persiste. */
@@ -51,8 +51,8 @@ public class PerfilService {
     }
 
     private void aplicar(Usuario u, PerfilRequest body, String senhaNova) {
-        u.setNome(StringUtil.limpar(body.nome()));
-        u.setEmail(StringUtil.limpar(body.email()));
+        u.setNome(body.nome());
+        u.setEmail(body.email());
         if (senhaNova != null) {
             u.setSenha(senhaNova);
         }
@@ -60,10 +60,10 @@ public class PerfilService {
 
     /** tamanho e confirmacao ja validados no PerfilRequest; aqui so o que depende do banco. */
     private String calcularNovaSenha(Usuario logado, String senhaAtual, String senhaNova) {
-        if (StringUtil.estaVazio(senhaNova)) {
+        if (!StringUtils.hasText(senhaNova)) {
             return null;
         }
-        if (StringUtil.estaVazio(senhaAtual) || !passwordEncoder.matches(senhaAtual, logado.getSenha())) {
+        if (!StringUtils.hasText(senhaAtual) || !passwordEncoder.matches(senhaAtual, logado.getSenha())) {
             throw new IllegalArgumentException("A senha atual informada esta incorreta.");
         }
         return passwordEncoder.encode(senhaNova);

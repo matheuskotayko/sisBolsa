@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.service;
 
-import dev.matheus.cadastroBolsistas.common.StringUtil;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import dev.matheus.cadastroBolsistas.repository.UsuarioRepository;
@@ -79,11 +78,7 @@ public class PasswordResetService {
 
     @Transactional
     public void redefinirSenha(String email, String codigo, String novaSenha) {
-        String emailLimpo = StringUtil.limpar(email);
-        String codigoLimpo = StringUtil.limpar(codigo);
-        String senhaLimpa = StringUtil.limpar(novaSenha);
-
-        if (!validarCodigo(emailLimpo, codigoLimpo)) {
+        if (!validarCodigo(email, codigo)) {
             throw new IllegalArgumentException("Código de verificação inválido ou expirado.");
         }
 
@@ -91,12 +86,12 @@ public class PasswordResetService {
             throw new IllegalStateException("Dependências necessárias não configuradas no serviço.");
         }
 
-        Usuario u = usuarioRepository.findByEmailAndAtivoTrue(emailLimpo)
+        Usuario u = usuarioRepository.findByEmailAndAtivoTrue(email)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado."));
 
-        u.setSenha(passwordEncoder.encode(senhaLimpa));
+        u.setSenha(passwordEncoder.encode(novaSenha));
         usuarioRepository.save(u);
 
-        invalidarCodigo(emailLimpo);
+        invalidarCodigo(email);
     }
 }

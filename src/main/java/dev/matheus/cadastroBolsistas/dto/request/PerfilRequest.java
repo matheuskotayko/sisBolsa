@@ -35,6 +35,8 @@ public record PerfilRequest(
         String confirmaSenha) {
 
     public PerfilRequest {
+        nome = nome != null ? nome.trim() : null;
+        email = email != null ? email.trim() : null;
         senha = (senha != null && !senha.isBlank()) ? senha.trim() : null;
         confirmaSenha = (confirmaSenha != null && !confirmaSenha.isBlank()) ? confirmaSenha.trim() : null;
     }
