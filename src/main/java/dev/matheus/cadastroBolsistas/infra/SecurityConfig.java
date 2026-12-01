@@ -48,8 +48,8 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/v1/auth/login",
                     "/api/v1/auth/cadastro-admin",
-                    "/api/v1/auth/password-reset-requests",
-                    "/api/v1/auth/password-resets"
+                    "/api/v1/auth/solicitacao-redefinicao-senha",
+                    "/api/v1/auth/redefinicao-senha"
                 ).permitAll()
                 /*
                  * gates puros de papel ficam aqui, no proprio spring security. o que

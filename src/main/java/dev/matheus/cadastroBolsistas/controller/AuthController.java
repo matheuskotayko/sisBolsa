@@ -133,7 +133,7 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "E-mail inválido", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "404", description = "E-mail não encontrado no sistema", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
-    @PostMapping("/password-reset-requests")
+    @PostMapping("/solicitacao-redefinicao-senha")
     public ResponseEntity<EsqueciSenhaResponse> esqueciSenha(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "E-mail do usuário", required = true)
                                            @Valid @RequestBody EsqueciSenhaRequest body) {
         // EsqueciSenhaRequest normaliza o e-mail via compact constructor; buscarPorEmailOuFalhar lança 404 se não existir
@@ -153,7 +153,7 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "Código inválido, expirado ou senhas divergentes", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
-    @PostMapping("/password-resets")
+    @PostMapping("/redefinicao-senha")
     public ResponseEntity<MensagemResponse> redefinirSenha(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dados para redefinição de senha", required = true)
                                               @Valid @RequestBody RedefinirSenhaRequest body) {
         passwordResetService.redefinirSenha(body.email(), body.codigo(), body.novaSenha());

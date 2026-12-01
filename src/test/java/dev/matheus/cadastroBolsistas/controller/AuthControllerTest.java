@@ -373,7 +373,7 @@ class AuthControllerTest {
         when(loginService.buscarPorEmailOuFalhar("thiago@teste.com")).thenReturn(usuarioLogado);
         when(passwordResetService.gerarCodigo("thiago@teste.com")).thenReturn("123456");
 
-        mockMvc.perform(post("/api/v1/auth/password-reset-requests")
+        mockMvc.perform(post("/api/v1/auth/solicitacao-redefinicao-senha")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json("email", "thiago@teste.com")))
                 .andExpect(status().isOk())
@@ -389,7 +389,7 @@ class AuthControllerTest {
         when(loginService.buscarPorEmailOuFalhar("inexistente@teste.com"))
                 .thenThrow(new RecursoNaoEncontradoException("Nenhum usuário cadastrado encontrado com este e-mail."));
 
-        mockMvc.perform(post("/api/v1/auth/password-reset-requests")
+        mockMvc.perform(post("/api/v1/auth/solicitacao-redefinicao-senha")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json("email", "inexistente@teste.com")))
                 .andExpect(status().isNotFound());
@@ -397,7 +397,7 @@ class AuthControllerTest {
 
     @Test
     void redefinirSenha_comDadosValidos_chamaServiceERetorna200() throws Exception {
-        mockMvc.perform(post("/api/v1/auth/password-resets")
+        mockMvc.perform(post("/api/v1/auth/redefinicao-senha")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json("email", "thiago@teste.com", "codigo", "123456",
                                 "novaSenha", "novaSenha123", "confirmaSenha", "novaSenha123")))
