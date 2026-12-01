@@ -7,10 +7,10 @@ import java.time.LocalDate;
 
 @Schema(description = "Registro de frequência com horas apontadas e entregáveis.")
 public record FrequenciaResponse(
-        @Schema(description = "Identificador público único da frequência", example = "frq_2e5h7i1k4l6r8u0v3w5x")
+        @Schema(description = "Identificador público único da frequência", example = "frq_c42fe535749a3b904b0e")
         String id,
 
-        @Schema(description = "ID público do bolsista responsável", example = "bol_k8s2M4n9P1q3W5z7A0b2")
+        @Schema(description = "ID público do bolsista responsável", example = "bol_710258a113b97a0f1817")
         String bolsistaId,
 
         @Schema(description = "Nome do bolsista", example = "Lucas Oliveira")

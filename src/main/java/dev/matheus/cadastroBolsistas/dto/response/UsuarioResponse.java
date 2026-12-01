@@ -12,7 +12,7 @@ import java.time.LocalDate;
  */
 @Schema(description = "Dados detalhados do usuário (Bolsista, Professor ou Administrador).")
 public record UsuarioResponse(
-        @Schema(description = "Identificador público único", example = "bol_k8s2M4n9P1q3W5z7A0b2")
+        @Schema(description = "Identificador público único", example = "bol_710258a113b97a0f1817")
         String id,
 
         @Schema(description = "Nome completo do usuário", example = "Lucas Oliveira")
@@ -42,7 +42,7 @@ public record UsuarioResponse(
         @Schema(description = "Data de nascimento", example = "2002-05-15")
         LocalDate dataNascimento,
 
-        @Schema(description = "ID público do laboratório vinculado", example = "lab_a1B2c3D4e5F6g7H8i9J0")
+        @Schema(description = "ID público do laboratório vinculado", example = "lab_263ed94c6fca8be4699c")
         String laboratorioId,
 
         @Schema(description = "Nome do laboratório vinculado", example = "Laboratório de Sistemas Inteligentes (LSI)")

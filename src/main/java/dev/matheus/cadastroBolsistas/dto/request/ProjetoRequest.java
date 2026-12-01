@@ -15,7 +15,7 @@ public record ProjetoRequest(
         String descricao,
 
         @NotNull(message = "Projeto precisa estar vinculado a um laboratorio.")
-        @Schema(description = "ID público do laboratório ao qual o projeto pertence", example = "lab_5h8k0l4n7o9u1x3y6z8a", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(description = "ID público do laboratório ao qual o projeto pertence", example = "lab_263ed94c6fca8be4699c", requiredMode = Schema.RequiredMode.REQUIRED)
         String laboratorioId,
 
         @Schema(description = "Link para o repositório externo (ex: GitHub, GitLab)", example = "https://github.com/lab-lsi/nlp-medico", requiredMode = Schema.RequiredMode.NOT_REQUIRED)

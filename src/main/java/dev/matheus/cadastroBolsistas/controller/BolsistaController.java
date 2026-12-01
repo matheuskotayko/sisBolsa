@@ -53,7 +53,7 @@ public class BolsistaController {
             @ParameterObject Pageable pageable,
             @Parameter(description = "Filtro por perfil (BOLSISTA)", example = "BOLSISTA") @RequestParam(required = false) String tipo,
             @Parameter(description = "Filtro de busca textual por nome", example = "Lucas") @RequestParam(required = false) String buscaNome,
-            @Parameter(description = "Filtro de busca textual por curso", example = "Engenharia") @RequestParam(required = false) String buscaCurso) {
+            @Parameter(description = "Filtro de busca textual por curso", example = "Ciência") @RequestParam(required = false) String buscaCurso) {
         return ResponseEntity.ok(bolsistaService.listar(usuario, buscaNome, buscaCurso, tipo, pageable).map(UsuarioResponse::from));
     }
 
@@ -65,7 +65,7 @@ public class BolsistaController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioResponse> buscar(
-            @Parameter(description = "ID público do bolsista", required = true, example = "bol_k8s2M4n9P1q3W5z7A0b2") @PathVariable String id,
+            @Parameter(description = "ID público do bolsista", required = true, example = "bol_710258a113b97a0f1817") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         Bolsista b = bolsistaService.buscarComPermissaoDeVisualizacao(id, usuario);
         return ResponseEntity.ok(UsuarioResponse.from(b));
@@ -96,7 +96,7 @@ public class BolsistaController {
     })
     @GetMapping("/{id}/projetos")
     public ResponseEntity<List<ProjetoResponse>> projetos(
-            @Parameter(description = "ID público do bolsista", required = true, example = "bol_k8s2M4n9P1q3W5z7A0b2") @PathVariable String id,
+            @Parameter(description = "ID público do bolsista", required = true, example = "bol_710258a113b97a0f1817") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         bolsistaService.buscarComPermissaoDeVisualizacao(id, usuario);
         return ResponseEntity.ok(projetoService.listarPorBolsista(id).stream().map(ProjetoResponse::from).toList());
@@ -130,7 +130,7 @@ public class BolsistaController {
     @PatchMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<UsuarioResponse> atualizar(
-            @Parameter(description = "ID público do bolsista a atualizar", required = true, example = "bol_k8s2M4n9P1q3W5z7A0b2") @PathVariable String id,
+            @Parameter(description = "ID público do bolsista a atualizar", required = true, example = "bol_710258a113b97a0f1817") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Novos dados do bolsista", required = true)
             @Valid @RequestBody BolsistaRequest body) {
@@ -147,7 +147,7 @@ public class BolsistaController {
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<Void> excluir(
-            @Parameter(description = "ID público do bolsista a desativar", required = true, example = "bol_k8s2M4n9P1q3W5z7A0b2") @PathVariable String id,
+            @Parameter(description = "ID público do bolsista a desativar", required = true, example = "bol_710258a113b97a0f1817") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         bolsistaService.excluir(id, usuario);
         return ResponseEntity.noContent().build();

@@ -14,7 +14,7 @@ import java.time.LocalDate;
  */
 @Schema(description = "Dados para apontamento de horas de frequência e atividades realizadas.")
 public record FrequenciaRequest(
-        @Schema(description = "ID público do bolsista (apenas para Admin e Professor; Bolsistas sempre registram para si mesmos)", example = "bol_k8s2M4n9P1q3W5z7A0b2", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        @Schema(description = "ID público do bolsista (apenas para Admin e Professor; Bolsistas sempre registram para si mesmos)", example = "bol_710258a113b97a0f1817", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String bolsistaId,
 
         @NotNull(message = "Data da frequencia e obrigatoria.")

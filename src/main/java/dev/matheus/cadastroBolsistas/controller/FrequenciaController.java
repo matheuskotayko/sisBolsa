@@ -66,7 +66,7 @@ public class FrequenciaController {
     public ResponseEntity<Page<FrequenciaResponse>> listar(
             @AuthenticationPrincipal Usuario usuario,
             @ParameterObject Pageable pageable,
-            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_a1b2c3d4e5f6g7h8i9j0") @RequestParam(required = false) String bolsistaId,
+            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_710258a113b97a0f1817") @RequestParam(required = false) String bolsistaId,
             @Parameter(description = "Data de início do intervalo") @RequestParam(required = false) LocalDate dataInicio,
             @Parameter(description = "Data de término do intervalo") @RequestParam(required = false) LocalDate dataFim) {
         return ResponseEntity.ok(frequenciaService.listar(usuario, bolsistaId, dataInicio, dataFim, pageable).map(FrequenciaResponse::from));
@@ -78,7 +78,7 @@ public class FrequenciaController {
     })
     @GetMapping("/resumo")
     public ResponseEntity<ResumoHorasResponse> resumo(
-            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_a1b2c3d4e5f6g7h8i9j0") @RequestParam(required = false) String bolsistaId,
+            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_710258a113b97a0f1817") @RequestParam(required = false) String bolsistaId,
             @AuthenticationPrincipal Usuario usuario) {
         return ResponseEntity.ok(frequenciaService.calcularResumoHoras(usuario, bolsistaId));
     }
@@ -91,7 +91,7 @@ public class FrequenciaController {
     })
     @GetMapping("/comprovante-pdf")
     public ResponseEntity<byte[]> comprovantePdf(
-            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_a1b2c3d4e5f6g7h8i9j0") @RequestParam(required = false) String bolsistaId,
+            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_710258a113b97a0f1817") @RequestParam(required = false) String bolsistaId,
             @Parameter(description = "Data inicial de referência") @RequestParam(required = false) LocalDate dataInicio,
             @Parameter(description = "Data final de referência") @RequestParam(required = false) LocalDate dataFim,
             @AuthenticationPrincipal Usuario usuario) {
@@ -111,7 +111,7 @@ public class FrequenciaController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<FrequenciaResponse> buscar(
-            @Parameter(description = "ID público da frequência (ex: frq_...)", required = true, example = "frq_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público da frequência (ex: frq_...)", required = true, example = "frq_c42fe535749a3b904b0e") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         Frequencia f = frequenciaService.buscarComPermissao(id, usuario);
         return ResponseEntity.ok(FrequenciaResponse.from(f));
@@ -142,7 +142,7 @@ public class FrequenciaController {
     })
     @PatchMapping("/{id}")
     public ResponseEntity<FrequenciaResponse> atualizar(
-            @Parameter(description = "ID público da frequência (ex: frq_...)", required = true, example = "frq_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público da frequência (ex: frq_...)", required = true, example = "frq_c42fe535749a3b904b0e") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Novos dados da frequência", required = true)
             @Valid @RequestBody FrequenciaRequest body) {
@@ -156,7 +156,7 @@ public class FrequenciaController {
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(
-            @Parameter(description = "ID público da frequência (ex: frq_...)", required = true, example = "frq_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público da frequência (ex: frq_...)", required = true, example = "frq_c42fe535749a3b904b0e") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         frequenciaService.excluir(id, usuario);
         return ResponseEntity.noContent().build();

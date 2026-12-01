@@ -44,7 +44,7 @@ public class ProfessorController {
     @GetMapping
     public ResponseEntity<Page<UsuarioResponse>> listar(
             @ParameterObject Pageable pageable,
-            @Parameter(description = "Filtro de busca textual por nome", example = "Carlos") @RequestParam(required = false) String buscaNome) {
+            @Parameter(description = "Filtro de busca textual por nome", example = "Roberto") @RequestParam(required = false) String buscaNome) {
         return ResponseEntity.ok(professorService.listarComLaboratorio(buscaNome, pageable).map(UsuarioResponse::from));
     }
 
@@ -55,7 +55,7 @@ public class ProfessorController {
             @ApiResponse(responseCode = "404", description = "Professor não encontrado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioResponse> buscar(@Parameter(description = "ID público do professor (ex: prf_...)", required = true, example = "prf_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+    public ResponseEntity<UsuarioResponse> buscar(@Parameter(description = "ID público do professor (ex: prf_...)", required = true, example = "prf_dc12596e4b3a5882b7d8") @PathVariable String id) {
         Professor p = professorService.buscarComLaboratorio(id);
         return ResponseEntity.ok(UsuarioResponse.from(p));
     }
@@ -83,7 +83,7 @@ public class ProfessorController {
             @ApiResponse(responseCode = "404", description = "Professor não encontrado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
     @PatchMapping("/{id}")
-    public ResponseEntity<UsuarioResponse> atualizar(@Parameter(description = "ID público do professor a atualizar", required = true, example = "prf_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+    public ResponseEntity<UsuarioResponse> atualizar(@Parameter(description = "ID público do professor a atualizar", required = true, example = "prf_dc12596e4b3a5882b7d8") @PathVariable String id,
                                      @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Novos dados do professor", required = true)
                                      @Valid @RequestBody ProfessorRequest body) {
         Professor p = professorService.atualizar(id, body);
@@ -97,7 +97,7 @@ public class ProfessorController {
             @ApiResponse(responseCode = "404", description = "Professor não encontrado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> excluir(@Parameter(description = "ID público do professor a desativar", required = true, example = "prf_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+    public ResponseEntity<Void> excluir(@Parameter(description = "ID público do professor a desativar", required = true, example = "prf_dc12596e4b3a5882b7d8") @PathVariable String id) {
         professorService.excluir(id);
         return ResponseEntity.noContent().build();
     }

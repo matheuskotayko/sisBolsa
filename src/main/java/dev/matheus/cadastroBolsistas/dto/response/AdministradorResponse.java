@@ -6,7 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Dados detalhados do Administrador.")
 public record AdministradorResponse(
-        @Schema(description = "Identificador público único", example = "adm_8k1m3n7p0q2w4z6a9b1c")
+        @Schema(description = "Identificador público único", example = "adm_521deedbcc4343878ba6")
         String id,
 
         @Schema(description = "Nome completo", example = "Carlos Administrador")

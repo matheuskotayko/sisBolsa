@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Dados detalhados do laboratório com métricas de ocupação.")
 public record LaboratorioResponse(
-        @Schema(description = "Identificador público único do laboratório", example = "lab_5h8k0l4n7o9u1x3y6z8a")
+        @Schema(description = "Identificador público único do laboratório", example = "lab_263ed94c6fca8be4699c")
         String id,
 
         @Schema(description = "Nome do laboratório", example = "Laboratório de Sistemas Inteligentes (LSI)")
@@ -20,7 +20,7 @@ public record LaboratorioResponse(
         @Schema(description = "Capacidade total de vagas", example = "10")
         int capacidade,
 
-        @Schema(description = "ID público do professor coordenador", example = "prf_7k0m2n6p9q1w3z5a8b0c")
+        @Schema(description = "ID público do professor coordenador", example = "prf_dc12596e4b3a5882b7d8")
         String coordenadorId,
 
         @Schema(description = "Nome do professor coordenador", example = "Prof. Dra. Ana Mendes")

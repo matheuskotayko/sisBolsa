@@ -44,7 +44,7 @@ public record BolsistaRequest(
         @Schema(description = "Telefone de contato", example = "(48) 99999-1234", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String telefone,
 
-        @Schema(description = "ID público do laboratório de lotação", example = "lab_5h8k0l4n7o9u1x3y6z8a", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        @Schema(description = "ID público do laboratório de lotação", example = "lab_263ed94c6fca8be4699c", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String laboratorioId,
 
         @Schema(description = "Tipo de perfil de acesso", example = "BOLSISTA", allowableValues = {"BOLSISTA"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)

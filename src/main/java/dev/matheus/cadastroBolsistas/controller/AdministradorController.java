@@ -18,6 +18,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -50,7 +51,7 @@ public class AdministradorController {
     @ApiResponse(responseCode = "200", description = "Administrador encontrado.")
     @ApiResponse(responseCode = "404", description = "Administrador não encontrado.", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     @GetMapping("/{id}")
-    public ResponseEntity<AdministradorResponse> buscarPorId(@PathVariable String id) {
+    public ResponseEntity<AdministradorResponse> buscarPorId(@Parameter(example = "adm_521deedbcc4343878ba6") @PathVariable String id) {
         Administrador admin = service.buscarPorId(id);
         return ResponseEntity.ok(AdministradorResponse.from(admin));
     }
@@ -70,7 +71,7 @@ public class AdministradorController {
     @ApiResponse(responseCode = "200", description = "Administrador atualizado com sucesso.")
     @ApiResponse(responseCode = "404", description = "Administrador não encontrado.", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     @PutMapping("/{id}")
-    public ResponseEntity<AdministradorResponse> atualizar(@PathVariable String id,
+    public ResponseEntity<AdministradorResponse> atualizar(@Parameter(example = "adm_521deedbcc4343878ba6") @PathVariable String id,
                                                            @AuthenticationPrincipal Usuario usuario,
                                                            @Valid @RequestBody AdministradorRequest body) {
         AdministradorResponse atualizado = service.atualizar(id, body, usuario);
@@ -81,7 +82,7 @@ public class AdministradorController {
     @ApiResponse(responseCode = "204", description = "Administrador desativado com sucesso.")
     @ApiResponse(responseCode = "400", description = "Não é permitido desativar o único administrador ativo.", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> desativar(@PathVariable String id,
+    public ResponseEntity<Void> desativar(@Parameter(example = "adm_521deedbcc4343878ba6") @PathVariable String id,
                                           @AuthenticationPrincipal Usuario usuario) {
         service.desativar(id, usuario);
         return ResponseEntity.noContent().build();

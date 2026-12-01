@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Curso disponível para vínculo de bolsistas.")
 public record CursoResponse(
-        @Schema(description = "Identificador público único do curso", example = "cur_3f6i8j2l5m7s9v1w4x6y")
+        @Schema(description = "Identificador público único do curso", example = "cur_339957a8146dae40d6a8")
         String id,
 
         @Schema(description = "Nome do curso", example = "Ciência da Computação")

@@ -66,7 +66,7 @@ public class LaboratorioController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<LaboratorioResponse> buscar(
-            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_263ed94c6fca8be4699c") @PathVariable String id) {
         return ResponseEntity.ok(laboratorioService.detalhar(id));
     }
 
@@ -77,7 +77,7 @@ public class LaboratorioController {
     })
     @GetMapping("/{id}/bolsistas")
     public ResponseEntity<List<UsuarioResponse>> bolsistas(
-            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_263ed94c6fca8be4699c") @PathVariable String id) {
         return ResponseEntity.ok(bolsistaService.buscarPorLaboratorio(id).stream().map(UsuarioResponse::from).toList());
     }
 
@@ -88,7 +88,7 @@ public class LaboratorioController {
     })
     @GetMapping("/{id}/projetos")
     public ResponseEntity<List<ProjetoResponse>> projetos(
-            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_263ed94c6fca8be4699c") @PathVariable String id) {
         return ResponseEntity.ok(projetoService.listarPorLaboratorio(id));
     }
 
@@ -118,7 +118,7 @@ public class LaboratorioController {
     @PatchMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<LaboratorioResponse> atualizar(
-            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_263ed94c6fca8be4699c") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Novos dados do laboratório", required = true)
             @Valid @RequestBody LaboratorioRequest body) {
@@ -134,7 +134,7 @@ public class LaboratorioController {
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<Void> excluir(
-            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público do laboratório (ex: lab_...)", required = true, example = "lab_263ed94c6fca8be4699c") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         laboratorioService.excluir(id, usuario);
         return ResponseEntity.noContent().build();

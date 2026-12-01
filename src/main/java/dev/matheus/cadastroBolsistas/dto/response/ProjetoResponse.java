@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Dados detalhados do projeto com métricas de membros e links.")
 public record ProjetoResponse(
-        @Schema(description = "Identificador público único do projeto", example = "prj_4g7j9k3m6n8t0w2x5y7z")
+        @Schema(description = "Identificador público único do projeto", example = "prj_b29052a6bef1dd5896d8")
         String id,
 
         @Schema(description = "Título / Nome do projeto", example = "Processamento de Linguagem Natural para Documentos Médicos")
@@ -14,7 +14,7 @@ public record ProjetoResponse(
         @Schema(description = "Descrição detalhada do projeto", example = "Desenvolvimento de modelos LLM para sumarização de prontuários clínicos.")
         String descricao,
 
-        @Schema(description = "ID público do laboratório vinculado", example = "lab_5h8k0l4n7o9u1x3y6z8a")
+        @Schema(description = "ID público do laboratório vinculado", example = "lab_263ed94c6fca8be4699c")
         String laboratorioId,
 
         @Schema(description = "Nome do laboratório", example = "Laboratório de Sistemas Inteligentes (LSI)")

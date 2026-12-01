@@ -47,7 +47,7 @@ public class ProjetoController {
     public ResponseEntity<Page<ProjetoResponse>> listar(
             @ParameterObject Pageable pageable,
             @Parameter(description = "Filtro por nome do projeto", example = "Sistema") @RequestParam(required = false) String buscaNome,
-            @Parameter(description = "Filtro por ID do laboratório", example = "lab_a1b2c3d4e5f6g7h8i9j0") @RequestParam(required = false) String labId) {
+            @Parameter(description = "Filtro por ID do laboratório", example = "lab_263ed94c6fca8be4699c") @RequestParam(required = false) String labId) {
         return ResponseEntity.ok(projetoService.buscarProjetos(buscaNome, labId, pageable));
     }
 
@@ -58,7 +58,7 @@ public class ProjetoController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<ProjetoResponse> buscar(
-            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_b29052a6bef1dd5896d8") @PathVariable String id) {
         return ResponseEntity.ok(projetoService.detalhar(id));
     }
 
@@ -69,7 +69,7 @@ public class ProjetoController {
     })
     @GetMapping("/{id}/membros")
     public ResponseEntity<List<UsuarioResponse>> membros(
-            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id) {
+            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_b29052a6bef1dd5896d8") @PathVariable String id) {
         return ResponseEntity.ok(projetoService.listarMembros(id).stream().map(UsuarioResponse::from).toList());
     }
 
@@ -101,7 +101,7 @@ public class ProjetoController {
     @PatchMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<ProjetoResponse> atualizar(
-            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_b29052a6bef1dd5896d8") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario,
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Novos dados do projeto", required = true)
             @Valid @RequestBody ProjetoRequest body) {
@@ -117,7 +117,7 @@ public class ProjetoController {
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<Void> excluir(
-            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
+            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_b29052a6bef1dd5896d8") @PathVariable String id,
             @AuthenticationPrincipal Usuario usuario) {
         projetoService.excluir(id, usuario);
         return ResponseEntity.noContent().build();
@@ -132,8 +132,8 @@ public class ProjetoController {
     @PostMapping("/{id}/membros/{bolsistaId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<Void> vincular(
-            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
-            @Parameter(description = "ID público do bolsista a vincular (ex: bol_...)", required = true, example = "bol_a1b2c3d4e5f6g7h8i9j0") @PathVariable String bolsistaId,
+            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_b29052a6bef1dd5896d8") @PathVariable String id,
+            @Parameter(description = "ID público do bolsista a vincular (ex: bol_...)", required = true, example = "bol_710258a113b97a0f1817") @PathVariable String bolsistaId,
             @AuthenticationPrincipal Usuario usuario) {
         projetoService.vincularBolsista(id, bolsistaId, usuario);
         return ResponseEntity.noContent().build();
@@ -148,8 +148,8 @@ public class ProjetoController {
     @DeleteMapping("/{id}/membros/{bolsistaId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
     public ResponseEntity<Void> desvincular(
-            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_a1b2c3d4e5f6g7h8i9j0") @PathVariable String id,
-            @Parameter(description = "ID público do bolsista a desvincular (ex: bol_...)", required = true, example = "bol_a1b2c3d4e5f6g7h8i9j0") @PathVariable String bolsistaId,
+            @Parameter(description = "ID público do projeto (ex: prj_...)", required = true, example = "prj_b29052a6bef1dd5896d8") @PathVariable String id,
+            @Parameter(description = "ID público do bolsista a desvincular (ex: bol_...)", required = true, example = "bol_710258a113b97a0f1817") @PathVariable String bolsistaId,
             @AuthenticationPrincipal Usuario usuario) {
         projetoService.desvincularBolsista(id, bolsistaId, usuario);
         return ResponseEntity.noContent().build();

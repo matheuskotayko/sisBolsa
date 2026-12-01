@@ -23,7 +23,7 @@ public record LaboratorioRequest(
         @Schema(description = "Capacidade máxima de bolsistas e pesquisadores simultâneos", example = "10", requiredMode = Schema.RequiredMode.REQUIRED)
         Integer capacidade,
 
-        @Schema(description = "ID público do professor coordenador responsável", example = "prf_7k0m2n6p9q1w3z5a8b0c", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        @Schema(description = "ID público do professor coordenador responsável", example = "prf_dc12596e4b3a5882b7d8", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String coordenadorId) {
 
     /** Normaliza campos de texto: nome (trim), areaPesquisa (trim), status (trim ou "Ativo"), coordenadorId (trim). */
