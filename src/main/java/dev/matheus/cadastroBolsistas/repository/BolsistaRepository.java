@@ -45,7 +45,7 @@ public interface BolsistaRepository extends JpaRepository<Bolsista, UUID>, JpaSp
     @Query("SELECT b FROM Bolsista b WHERE b.laboratorio.publicId = :labPublicId AND b.usuario.ativo = true ORDER BY b.usuario.nome")
     List<Bolsista> findByLaboratorioPublicIdAndAtivoTrueOrderByNome(@Param("labPublicId") String labPublicId);
 
-    /* navega pelo N:N mapeado em Bolsista.projetos - dispensa o JOIN nativo na bolsista_projeto. */
+    /* navega pelo N:N mapeado em Bolsista.projetos - dispensa o JOIN nativo na bolsistas_projetos. */
     @Query("SELECT b FROM Bolsista b JOIN b.projetos p WHERE p.id = :projetoId AND b.usuario.ativo = true ORDER BY b.usuario.nome")
     List<Bolsista> findByProjetos_IdAndAtivoTrueOrderByNome(@Param("projetoId") UUID projetoId);
 

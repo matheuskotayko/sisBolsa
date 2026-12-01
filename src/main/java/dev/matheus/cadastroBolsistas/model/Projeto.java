@@ -29,8 +29,8 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "projeto")
+@Entity(name = "Projeto")
+@Table(name = "projetos")
 public class Projeto {
 
     @Id
@@ -59,12 +59,12 @@ public class Projeto {
     private boolean ativo;
 
     /*
-     * lado dono do relacionamento N:N com bolsista. a tabela bolsista_projeto so
+     * lado dono do relacionamento N:N com bolsista. a tabela bolsistas_projetos so
      * tem as duas FKs, entao o @JoinTable da conta dela sem entidade intermediaria
      * e sem SQL nativo pra vincular/desvincular.
      */
     @ManyToMany
-    @JoinTable(name = "bolsista_projeto",
+    @JoinTable(name = "bolsistas_projetos",
             joinColumns = @JoinColumn(name = "projeto_id"),
             inverseJoinColumns = @JoinColumn(name = "bolsista_id"))
     private Set<Bolsista> bolsistas = new HashSet<>();

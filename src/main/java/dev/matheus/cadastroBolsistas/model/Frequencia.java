@@ -26,8 +26,8 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "frequencia")
+@Entity(name = "Frequencia")
+@Table(name = "frequencias")
 public class Frequencia {
 
     @Id

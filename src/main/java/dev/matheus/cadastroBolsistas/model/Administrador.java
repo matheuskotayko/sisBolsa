@@ -28,8 +28,8 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "administrador")
+@Entity(name = "Administrador")
+@Table(name = "administradores")
 public class Administrador {
 
     @Id

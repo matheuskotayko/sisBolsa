@@ -34,8 +34,8 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "usuario")
+@Entity(name = "Usuario")
+@Table(name = "usuarios")
 public class Usuario implements UserDetails {
 
     @Id

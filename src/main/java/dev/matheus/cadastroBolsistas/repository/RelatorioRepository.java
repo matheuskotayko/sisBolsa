@@ -50,9 +50,9 @@ public interface RelatorioRepository extends JpaRepository<Laboratorio, UUID> {
     }
 
     @Query(value = "SELECT u.nome AS nome, SUM(f.horas_trabalhadas) AS totalHoras "
-            + "FROM frequencia f "
-            + "JOIN bolsista b ON f.bolsista_id = b.id "
-            + "JOIN usuario u ON u.id = b.id "
+            + "FROM frequencias f "
+            + "JOIN bolsistas b ON f.bolsista_id = b.id "
+            + "JOIN usuarios u ON u.id = b.id "
             + "WHERE f.ativo = true AND u.ativo = true "
             + "  AND EXTRACT(MONTH FROM f.data) = EXTRACT(MONTH FROM CURRENT_DATE) "
             + "  AND EXTRACT(YEAR FROM f.data) = EXTRACT(YEAR FROM CURRENT_DATE) "
@@ -60,22 +60,22 @@ public interface RelatorioRepository extends JpaRepository<Laboratorio, UUID> {
     List<HorasBolsista> horasBolsistasMesCorrente();
 
     @Query(value = "SELECT l.nome AS nome, COUNT(p.id) AS totalProjetos "
-            + "FROM laboratorio l "
-            + "LEFT JOIN projeto p ON p.laboratorio_id = l.id AND p.ativo = true "
+            + "FROM laboratorios l "
+            + "LEFT JOIN projetos p ON p.laboratorio_id = l.id AND p.ativo = true "
             + "WHERE l.ativo = true "
             + "GROUP BY l.nome ORDER BY totalProjetos DESC", nativeQuery = true)
     List<ProjetosPorLaboratorio> projetosAtivosPorLaboratorio();
 
     @Query(value = "SELECT b.cargo AS cargo, COUNT(*) AS totalBolsistas "
-            + "FROM bolsista b JOIN usuario u ON u.id = b.id "
+            + "FROM bolsistas b JOIN usuarios u ON u.id = b.id "
             + "WHERE u.ativo = true AND b.cargo IS NOT NULL "
             + "GROUP BY cargo ORDER BY totalBolsistas DESC", nativeQuery = true)
     List<BolsistasPorCargo> bolsistasPorCargo();
 
     @Query(value = "SELECT l.id AS id, l.nome AS nome, l.capacidade AS capacidade, "
             + "       COUNT(b.id) AS totalBolsistas "
-            + "FROM laboratorio l "
-            + "LEFT JOIN (bolsista b JOIN usuario u ON u.id = b.id AND u.ativo = true) ON b.laboratorio_id = l.id "
+            + "FROM laboratorios l "
+            + "LEFT JOIN (bolsistas b JOIN usuarios u ON u.id = b.id AND u.ativo = true) ON b.laboratorio_id = l.id "
             + "WHERE l.ativo = true "
             + "GROUP BY l.id, l.nome, l.capacidade ORDER BY l.nome", nativeQuery = true)
     List<OcupacaoLaboratorio> laboratoriosOcupacao();

@@ -37,8 +37,8 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "bolsista")
+@Entity(name = "Bolsista")
+@Table(name = "bolsistas")
 public class Bolsista {
 
     @Id
