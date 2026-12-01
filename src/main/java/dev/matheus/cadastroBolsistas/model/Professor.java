@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.CascadeType;
@@ -24,6 +26,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "professor")
 public class Professor {
@@ -32,33 +36,18 @@ public class Professor {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateProfessorId();
 
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @MapsId
     @JoinColumn(name = "id")
-    private Usuario usuario;
+    private Usuario usuario = novoUsuario();
 
-    public Professor() {
-        this.publicId = PublicIdGenerator.generateProfessorId();
-        this.usuario = new Usuario();
-        this.usuario.setTipoUsuario(TipoUsuario.PROFESSOR);
-        this.usuario.setAtivo(true);
-    }
-
-    public Professor(UUID id, String nome, String email, String senha, boolean ativo) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateProfessorId();
-        this.usuario = new Usuario(id, nome, email, senha, ativo, TipoUsuario.PROFESSOR, null);
-    }
-
-    public Professor(UUID id, Usuario usuario) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateProfessorId();
-        this.usuario = usuario;
-        if (this.usuario != null) {
-            this.usuario.setTipoUsuario(TipoUsuario.PROFESSOR);
-        }
+    private static Usuario novoUsuario() {
+        Usuario u = new Usuario();
+        u.setTipoUsuario(TipoUsuario.PROFESSOR);
+        u.setAtivo(true);
+        return u;
     }
 
     @PrePersist
@@ -99,8 +88,6 @@ public class Professor {
         garantirUsuario();
         usuario.setAtivo(ativo);
     }
-
-
 
     public TipoUsuario getTipoUsuario() { return TipoUsuario.PROFESSOR; }
     public boolean isAdmin() { return false; }

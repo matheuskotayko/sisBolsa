@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.Column;
@@ -23,6 +25,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "laboratorio")
 public class Laboratorio {
@@ -32,7 +36,7 @@ public class Laboratorio {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateLaboratorioId();
 
     private String nome;
 
@@ -55,22 +59,6 @@ public class Laboratorio {
     private int totalBolsistas;
     @Transient
     private ArrayList<Projeto> projetos = new ArrayList<>();
-
-    public Laboratorio() {
-        this.publicId = PublicIdGenerator.generateLaboratorioId();
-    }
-
-    public Laboratorio(UUID id, String nome, String areaPesquisa, String status, int capacidade,
-                       UUID coordenadorId, String coordenador, boolean ativo) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateLaboratorioId();
-        this.nome = nome;
-        this.areaPesquisa = areaPesquisa;
-        this.status = status;
-        this.capacidade = capacidade;
-        this.coordenadorId = coordenadorId;
-        this.ativo = ativo;
-    }
 
     @PrePersist
     public void prePersist() {

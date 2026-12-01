@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.CascadeType;
@@ -24,6 +26,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "administrador")
 public class Administrador {
@@ -32,32 +36,21 @@ public class Administrador {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateAdministradorId();
 
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @MapsId
     @JoinColumn(name = "id")
-    private Usuario usuario;
+    private Usuario usuario = novoUsuario();
 
     private String cargo;
     private String telefone;
 
-    public Administrador() {
-        this.publicId = PublicIdGenerator.generateAdministradorId();
-        this.usuario = new Usuario();
-        this.usuario.setTipoUsuario(TipoUsuario.ADMIN);
-        this.usuario.setAtivo(true);
-    }
-
-    public Administrador(UUID id, Usuario usuario, String cargo, String telefone) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateAdministradorId();
-        this.usuario = usuario;
-        if (this.usuario != null) {
-            this.usuario.setTipoUsuario(TipoUsuario.ADMIN);
-        }
-        this.cargo = cargo;
-        this.telefone = telefone;
+    private static Usuario novoUsuario() {
+        Usuario u = new Usuario();
+        u.setTipoUsuario(TipoUsuario.ADMIN);
+        u.setAtivo(true);
+        return u;
     }
 
     @PrePersist
@@ -98,8 +91,6 @@ public class Administrador {
         garantirUsuario();
         usuario.setAtivo(ativo);
     }
-
-
 
     public TipoUsuario getTipoUsuario() { return TipoUsuario.ADMIN; }
     public boolean isAdmin() { return true; }

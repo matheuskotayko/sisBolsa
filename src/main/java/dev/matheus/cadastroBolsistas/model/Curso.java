@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.Column;
@@ -21,6 +23,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "curso")
 public class Curso {
@@ -30,15 +34,11 @@ public class Curso {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateCursoId();
 
     private String nome;
 
     private boolean ativo;
-
-    public Curso() {
-        this.publicId = PublicIdGenerator.generateCursoId();
-    }
 
     @PrePersist
     public void prePersist() {

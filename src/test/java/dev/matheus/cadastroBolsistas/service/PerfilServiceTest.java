@@ -33,8 +33,28 @@ class PerfilServiceTest {
     @InjectMocks private PerfilService service;
 
     private Usuario usuario(TipoUsuario tipo) {
-        Usuario u = new Usuario(UUID.randomUUID(), "Nome", "n@teste.com", "hashAtual", true, tipo, null);
+        Usuario u = new Usuario();
+        u.setId(UUID.randomUUID());
+        u.setNome("Nome");
+        u.setEmail("n@teste.com");
+        u.setSenha("hashAtual");
+        u.setAtivo(true);
+        u.setTipoUsuario(tipo);
         return u;
+    }
+
+    private Bolsista bolsistaDe(Usuario u) {
+        Bolsista b = new Bolsista();
+        b.setUsuario(u);
+        b.setId(u.getId());
+        return b;
+    }
+
+    private Professor professorDe(Usuario u) {
+        Professor p = new Professor();
+        p.setUsuario(u);
+        p.setId(u.getId());
+        return p;
     }
 
     private PerfilRequest semSenha() {
@@ -44,7 +64,7 @@ class PerfilServiceTest {
     @Test
     void atualizar_bolsistaSemTrocarSenha_gravaDadosEMantemHash() {
         Usuario logado = usuario(TipoUsuario.BOLSISTA);
-        Bolsista b = new Bolsista(logado.getId(), logado);
+        Bolsista b = bolsistaDe(logado);
         when(bolsistaService.buscarOuFalhar(logado.getId())).thenReturn(b);
 
         UsuarioResponse r = service.atualizar(logado, semSenha());
@@ -60,7 +80,7 @@ class PerfilServiceTest {
     @Test
     void atualizar_professor_persistePeloServicoDeProfessor() {
         Usuario logado = usuario(TipoUsuario.PROFESSOR);
-        Professor p = new Professor(logado.getId(), logado);
+        Professor p = professorDe(logado);
         when(professorService.buscarOuFalhar(logado.getId())).thenReturn(p);
 
         service.atualizar(logado, semSenha());
@@ -86,7 +106,7 @@ class PerfilServiceTest {
     @Test
     void atualizar_comSenhaAtualCorreta_gravaNovoHash() {
         Usuario logado = usuario(TipoUsuario.BOLSISTA);
-        Bolsista b = new Bolsista(logado.getId(), logado);
+        Bolsista b = bolsistaDe(logado);
         when(bolsistaService.buscarOuFalhar(logado.getId())).thenReturn(b);
         when(passwordEncoder.matches("senha123", "hashAtual")).thenReturn(true);
         when(passwordEncoder.encode("novaSenha1")).thenReturn("hashNovo");

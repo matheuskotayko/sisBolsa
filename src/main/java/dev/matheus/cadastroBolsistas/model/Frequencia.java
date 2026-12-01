@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.Column;
@@ -22,6 +24,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "frequencia")
 public class Frequencia {
@@ -31,7 +35,7 @@ public class Frequencia {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateFrequenciaId();
 
     @Column(name = "bolsista_id")
     private UUID bolsistaId;
@@ -51,20 +55,6 @@ public class Frequencia {
     private String linkComprovante;
 
     private boolean ativo;
-
-    public Frequencia() {
-        this.publicId = PublicIdGenerator.generateFrequenciaId();
-    }
-
-    public Frequencia(UUID id, UUID bolsistaId, LocalDate data, double horasTrabalhadas, String descricao, boolean ativo) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateFrequenciaId();
-        this.bolsistaId = bolsistaId;
-        this.data = data;
-        this.horasTrabalhadas = horasTrabalhadas;
-        this.descricao = descricao;
-        this.ativo = ativo;
-    }
 
     @PrePersist
     public void prePersist() {

@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.Column;
@@ -14,6 +16,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -29,6 +32,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "usuario")
 public class Usuario implements UserDetails {
@@ -38,11 +43,16 @@ public class Usuario implements UserDetails {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateUsuarioId();
 
     private String nome;
+
+    @NotNull(message = "E-mail e obrigatorio.")
     private String email;
+
+    @NotNull(message = "Senha e obrigatoria.")
     private String senha;
+
     private boolean ativo;
 
     @Column(name = "tipo_usuario")
@@ -51,21 +61,6 @@ public class Usuario implements UserDetails {
 
     @Transient
     private String nomeLaboratorio;
-
-    public Usuario() {
-        this.publicId = PublicIdGenerator.generateUsuarioId();
-    }
-
-    public Usuario(UUID id, String nome, String email, String senha, boolean ativo, TipoUsuario tipoUsuario, String nomeLaboratorio) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateUsuarioId();
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
-        this.ativo = ativo;
-        this.tipoUsuario = tipoUsuario;
-        this.nomeLaboratorio = nomeLaboratorio;
-    }
 
     @PrePersist
     public void prePersist() {

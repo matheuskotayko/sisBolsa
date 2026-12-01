@@ -1,7 +1,9 @@
 package dev.matheus.cadastroBolsistas.model;
 
 import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import jakarta.persistence.CascadeType;
@@ -33,6 +35,8 @@ import java.util.UUID;
  */
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "bolsista")
 public class Bolsista {
@@ -41,12 +45,12 @@ public class Bolsista {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId;
+    private String publicId = PublicIdGenerator.generateBolsistaId();
 
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @MapsId
     @JoinColumn(name = "id")
-    private Usuario usuario;
+    private Usuario usuario = novoUsuario();
 
     @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
@@ -83,35 +87,11 @@ public class Bolsista {
     @Column(name = "data_fim_bolsa")
     private LocalDate dataFimBolsa;
 
-    public Bolsista() {
-        this.publicId = PublicIdGenerator.generateBolsistaId();
-        this.usuario = new Usuario();
-        this.usuario.setTipoUsuario(TipoUsuario.BOLSISTA);
-        this.usuario.setAtivo(true);
-    }
-
-    public Bolsista(UUID id, String nome, String senha, LocalDate dataNascimento, String curso, String email,
-                    String matricula, String cpf, String telefone, boolean ativo, UUID laboratorioId,
-                    String nomeLaboratorio, TipoUsuario tipoUsuario, Cargo cargo) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateBolsistaId();
-        this.usuario = new Usuario(id, nome, email, senha, ativo, tipoUsuario != null ? tipoUsuario : TipoUsuario.BOLSISTA, nomeLaboratorio);
-        this.dataNascimento = dataNascimento;
-        this.curso = curso;
-        this.matricula = matricula;
-        this.cpf = cpf;
-        this.telefone = telefone;
-        this.laboratorioId = laboratorioId;
-        this.cargo = cargo;
-    }
-
-    public Bolsista(UUID id, Usuario usuario) {
-        this.id = id;
-        this.publicId = PublicIdGenerator.generateBolsistaId();
-        this.usuario = usuario;
-        if (this.usuario != null && this.usuario.getTipoUsuario() == null) {
-            this.usuario.setTipoUsuario(TipoUsuario.BOLSISTA);
-        }
+    private static Usuario novoUsuario() {
+        Usuario u = new Usuario();
+        u.setTipoUsuario(TipoUsuario.BOLSISTA);
+        u.setAtivo(true);
+        return u;
     }
 
     @PrePersist
@@ -174,8 +154,6 @@ public class Bolsista {
         garantirUsuario();
         usuario.setAtivo(ativo);
     }
-
-
 
     public TipoUsuario getTipoUsuario() { return usuario != null ? usuario.getTipoUsuario() : TipoUsuario.BOLSISTA; }
     public void setTipoUsuario(TipoUsuario tipoUsuario) {
