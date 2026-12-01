@@ -11,10 +11,12 @@ import dev.matheus.cadastroBolsistas.repository.RelatorioRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /*
  * grava de verdade no postgres (e desfaz no fim): o INSERT de bolsista e professor
@@ -68,6 +70,14 @@ class PersistenciaTest {
         preencher(a.getUsuario(), "admin.persistencia@teste.com");
 
         assertNotNull(administradores.saveAndFlush(a).getId());
+    }
+
+    @Test
+    void emailRepetidoEntrePerfisEhRecusado() {
+        Bolsista b = new Bolsista();
+        preencher(b.getUsuario(), "admin@sisbolsa.com");
+
+        assertThrows(DataIntegrityViolationException.class, () -> bolsistas.saveAndFlush(b));
     }
 
     @Test
