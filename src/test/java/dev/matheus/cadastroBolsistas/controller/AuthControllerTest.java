@@ -126,7 +126,7 @@ class AuthControllerTest {
     }
 
     @Test
-    void login_comCredenciaisValidas_retornaTokenNoHeader() throws Exception {
+    void login_comCredenciaisValidas_retornaTokenNoCorpoENoHeader() throws Exception {
         when(loginService.entrar("thiago@teste.com", "12345678")).thenReturn(usuarioLogado);
         when(tokenServiceJWT.gerarToken("thiago@teste.com", "BOLSISTA")).thenReturn("token-fake");
 
@@ -135,7 +135,8 @@ class AuthControllerTest {
                         .content(json("email", "thiago@teste.com", "senha", "12345678")))
                 .andExpect(status().isOk())
                 .andExpect(header().string("X-Auth-Token", "token-fake"))
-                .andExpect(jsonPath("$.email").value("thiago@teste.com"));
+                .andExpect(jsonPath("$.token").value("token-fake"))
+                .andExpect(jsonPath("$.usuario.email").value("thiago@teste.com"));
     }
 
     @Test
@@ -161,7 +162,8 @@ class AuthControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json("email", "thiago@teste.com", "senha", "12345678")))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.senha").doesNotExist());
+                .andExpect(jsonPath("$.usuario.senha").doesNotExist())
+                .andExpect(jsonPath("$.usuario.password").doesNotExist());
     }
 
     @Test

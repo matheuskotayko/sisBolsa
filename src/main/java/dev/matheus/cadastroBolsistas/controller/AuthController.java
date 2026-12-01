@@ -5,6 +5,7 @@ import dev.matheus.cadastroBolsistas.dto.response.ErroResponse;
 import dev.matheus.cadastroBolsistas.dto.request.EsqueciSenhaRequest;
 import dev.matheus.cadastroBolsistas.dto.response.EsqueciSenhaResponse;
 import dev.matheus.cadastroBolsistas.dto.request.LoginRequest;
+import dev.matheus.cadastroBolsistas.dto.response.LoginResponse;
 import dev.matheus.cadastroBolsistas.dto.response.MensagemResponse;
 import dev.matheus.cadastroBolsistas.dto.request.PerfilRequest;
 import dev.matheus.cadastroBolsistas.dto.request.RedefinirSenhaRequest;
@@ -57,20 +58,20 @@ public class AuthController {
 
     @Operation(summary = "Autenticar usuário e emitir token", description = "Realiza login por e-mail e senha. Aplica proteção por rate-limiting com bloqueio temporário após tentativas inválidas.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Login realizado com sucesso. Token Bearer retornado no header Authorization e no corpo JSON.", content = @Content(schema = @Schema(implementation = UsuarioResponse.class))),
+            @ApiResponse(responseCode = "200", description = "Login realizado com sucesso. Token JWT retornado no corpo JSON (campo token) e no header Authorization.", content = @Content(schema = @Schema(implementation = LoginResponse.class))),
             @ApiResponse(responseCode = "400", description = "Credenciais inválidas ou e-mail com formato incorreto", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "401", description = "E-mail ou senha incorretos", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "429", description = "Conta temporariamente bloqueada por excesso de tentativas incorretas", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
     @PostMapping("/login")
-    public ResponseEntity<UsuarioResponse> login(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Credenciais de e-mail e senha", required = true)
+    public ResponseEntity<LoginResponse> login(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Credenciais de e-mail e senha", required = true)
                                                  @Valid @RequestBody LoginRequest body) {
         Usuario usuario = loginService.entrar(body.email(), body.senha());
         String token = tokenServiceJWT.gerarToken(usuario.getEmail(), usuario.getTipoUsuario().name());
         return ResponseEntity.ok()
                 .header("X-Auth-Token", token)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
-                .body(UsuarioResponse.from(usuario));
+                .body(new LoginResponse(token, UsuarioResponse.from(usuario)));
     }
 
     @Operation(summary = "Encerrar sessão autenticada", description = "Informa ao cliente para descartar o token JWT armazenado localmente.")
