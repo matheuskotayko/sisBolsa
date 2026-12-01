@@ -46,19 +46,14 @@ public class Usuario implements UserDetails {
     @Column(name = "tipo_usuario")
     private String tipoUsuario; // 'ADMIN', 'BOLSISTA', 'PROFESSOR'
 
-    @Column(name = "foto_url")
-    private String fotoUrl;
-
     @Transient
     private String nomeLaboratorio;
-
-    private String bio;
 
     public Usuario() {
         this.publicId = PublicIdGenerator.generateUsuarioId();
     }
 
-    public Usuario(UUID id, String nome, String email, String senha, boolean ativo, String tipoUsuario, String fotoUrl, String nomeLaboratorio) {
+    public Usuario(UUID id, String nome, String email, String senha, boolean ativo, String tipoUsuario, String nomeLaboratorio) {
         this.id = id;
         this.publicId = PublicIdGenerator.generateUsuarioId();
         this.nome = nome;
@@ -66,7 +61,6 @@ public class Usuario implements UserDetails {
         this.senha = senha;
         this.ativo = ativo;
         this.tipoUsuario = tipoUsuario;
-        this.fotoUrl = fotoUrl;
         this.nomeLaboratorio = nomeLaboratorio;
     }
 

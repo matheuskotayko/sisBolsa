@@ -194,7 +194,7 @@ class ProfessorServiceTest {
 
     @Test
     void criar_validaSenhaCriptografaESalva() {
-        ProfessorRequest req = new ProfessorRequest("Prof Roberto", "roberto@teste.com", "senha123", null, null);
+        ProfessorRequest req = new ProfessorRequest("Prof Roberto", "roberto@teste.com", "senha123");
         when(passwordEncoder.encode("senha123")).thenReturn("hash123");
 
         Professor criado = professorService.criar(req);
@@ -216,7 +216,7 @@ class ProfessorServiceTest {
         when(repository.findByPublicIdAndAtivoTrue("prf_123")).thenReturn(Optional.of(existente));
         when(passwordEncoder.encode("novaSenha123")).thenReturn("hashNovo");
 
-        ProfessorRequest req = new ProfessorRequest("Prof Roberto Editado", "roberto@teste.com", "novaSenha123", null, null);
+        ProfessorRequest req = new ProfessorRequest("Prof Roberto Editado", "roberto@teste.com", "novaSenha123");
 
         Professor atualizado = professorService.atualizar("prf_123", req);
 

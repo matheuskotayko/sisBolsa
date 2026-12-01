@@ -32,12 +32,12 @@ class PerfilServiceTest {
     @InjectMocks private PerfilService service;
 
     private Usuario usuario(String tipo) {
-        Usuario u = new Usuario(UUID.randomUUID(), "Nome", "n@teste.com", "hashAtual", true, tipo, null, null);
+        Usuario u = new Usuario(UUID.randomUUID(), "Nome", "n@teste.com", "hashAtual", true, tipo, null);
         return u;
     }
 
     private PerfilRequest semSenha() {
-        return new PerfilRequest("Novo Nome", "novo@teste.com", null, null, null, null, null);
+        return new PerfilRequest("Novo Nome", "novo@teste.com", null, null, null);
     }
 
     @Test
@@ -90,7 +90,7 @@ class PerfilServiceTest {
         when(passwordEncoder.matches("senha123", "hashAtual")).thenReturn(true);
         when(passwordEncoder.encode("novaSenha1")).thenReturn("hashNovo");
 
-        service.atualizar(logado, new PerfilRequest("Nome", "n@teste.com", null, null, "senha123", "novaSenha1", "novaSenha1"));
+        service.atualizar(logado, new PerfilRequest("Nome", "n@teste.com", "senha123", "novaSenha1", "novaSenha1"));
 
         assertEquals("hashNovo", logado.getSenha());
         verify(bolsistaService).atualizar(b);
@@ -102,7 +102,7 @@ class PerfilServiceTest {
         when(passwordEncoder.matches("errada", "hashAtual")).thenReturn(false);
 
         assertThrows(IllegalArgumentException.class, () ->
-                service.atualizar(logado, new PerfilRequest("Nome", "n@teste.com", null, null, "errada", "novaSenha1", "novaSenha1")));
+                service.atualizar(logado, new PerfilRequest("Nome", "n@teste.com", "errada", "novaSenha1", "novaSenha1")));
 
         verifyNoInteractions(bolsistaService, professorService, administradorService);
     }

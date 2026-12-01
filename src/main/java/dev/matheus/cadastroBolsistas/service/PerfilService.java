@@ -53,8 +53,6 @@ public class PerfilService {
     private void aplicar(Usuario u, PerfilRequest body, String senhaNova) {
         u.setNome(StringUtil.limpar(body.nome()));
         u.setEmail(StringUtil.limpar(body.email()));
-        u.setFotoUrl(body.fotoUrl());
-        u.setBio(body.bio());
         if (senhaNova != null) {
             u.setSenha(senhaNova);
         }

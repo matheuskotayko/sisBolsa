@@ -50,9 +50,6 @@ public record BolsistaRequest(
         @Schema(description = "Tipo de perfil de acesso", example = "BOLSISTA", allowableValues = {"BOLSISTA"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String tipoUsuario,
 
-        @Schema(description = "URL pública da foto de perfil", example = "https://images.unsplash.com/photo-1534528741775-53994a69daeb", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        String fotoUrl,
-
         @Schema(description = "Cargo no laboratório", example = "DESENVOLVEDOR", allowableValues = {"DESENVOLVEDOR", "PESQUISADOR", "LIDER_TECNICO", "DESIGNER", "AUXILIAR"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String cargo,
 
@@ -68,10 +65,7 @@ public record BolsistaRequest(
         LocalDate dataInicioBolsa,
 
         @Schema(description = "Data de término da vigência", example = "2026-12-31", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        LocalDate dataFimBolsa,
-
-        @Schema(description = "Biografia / Apresentação acadêmica", example = "Pesquisador com foco em sistemas distribuídos.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        String bio) {
+        LocalDate dataFimBolsa) {
 
     /** Normaliza nome (trim) e e-mail (trim + lowercase) na deserialização, antes da Bean Validation. */
     public BolsistaRequest {

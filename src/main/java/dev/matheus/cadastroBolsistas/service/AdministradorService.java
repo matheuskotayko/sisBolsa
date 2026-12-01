@@ -110,8 +110,6 @@ public class AdministradorService {
                 nome,
                 emailLimpo,
                 passwordEncoder.encode(senha),
-                null,
-                null,
                 "Administrador Geral",
                 null
         );
@@ -153,8 +151,6 @@ public class AdministradorService {
         }
 
         admin.setNome(StringUtil.limpar(body.nome()));
-        admin.setFotoUrl(body.fotoUrl());
-        admin.setBio(body.bio());
         admin.setCargo(body.cargo());
         admin.setTelefone(body.telefone());
 
@@ -202,8 +198,6 @@ public class AdministradorService {
                 body.nome(),
                 email,
                 passwordEncoder.encode(body.senha()),
-                body.fotoUrl(),
-                body.bio(),
                 body.cargo(),
                 body.telefone()
         );
@@ -212,15 +206,13 @@ public class AdministradorService {
     }
 
     private Administrador construirAdministrador(String nome, String email, String senhaHash,
-                                                String fotoUrl, String bio, String cargo, String telefone) {
+                                                String cargo, String telefone) {
         Usuario u = new Usuario();
         u.setNome(StringUtil.limpar(nome));
         u.setEmail(email);
         u.setSenha(senhaHash);
         u.setTipoUsuario("ADMIN");
         u.setAtivo(true);
-        u.setFotoUrl(fotoUrl);
-        u.setBio(bio);
 
         Administrador admin = new Administrador();
         admin.setUsuario(u);

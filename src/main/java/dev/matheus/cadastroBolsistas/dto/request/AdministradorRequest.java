@@ -21,12 +21,6 @@ public record AdministradorRequest(
         @Size(min = 6, message = "A senha precisa ter ao menos 6 caracteres.")
         String senha,
 
-        @Schema(description = "URL da foto de perfil", example = "https://images.unsplash.com/photo-1534528741775-53994a69daeb")
-        String fotoUrl,
-
-        @Schema(description = "Biografia do administrador", example = "Administrador Geral do SisBolsa")
-        String bio,
-
         @Schema(description = "Cargo institucional", example = "Coordenador Geral de TI")
         String cargo,
 

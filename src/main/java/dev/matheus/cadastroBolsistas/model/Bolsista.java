@@ -92,10 +92,10 @@ public class Bolsista {
 
     public Bolsista(UUID id, String nome, String senha, LocalDate dataNascimento, String curso, String email,
                     String matricula, String cpf, String telefone, boolean ativo, UUID laboratorioId,
-                    String nomeLaboratorio, String tipoUsuario, String fotoUrl, Cargo cargo) {
+                    String nomeLaboratorio, String tipoUsuario, Cargo cargo) {
         this.id = id;
         this.publicId = PublicIdGenerator.generateBolsistaId();
-        this.usuario = new Usuario(id, nome, email, senha, ativo, tipoUsuario != null ? tipoUsuario : "BOLSISTA", fotoUrl, nomeLaboratorio);
+        this.usuario = new Usuario(id, nome, email, senha, ativo, tipoUsuario != null ? tipoUsuario : "BOLSISTA", nomeLaboratorio);
         this.dataNascimento = dataNascimento;
         this.curso = curso;
         this.matricula = matricula;
@@ -175,17 +175,7 @@ public class Bolsista {
         usuario.setAtivo(ativo);
     }
 
-    public String getFotoUrl() { return usuario != null ? usuario.getFotoUrl() : null; }
-    public void setFotoUrl(String fotoUrl) {
-        garantirUsuario();
-        usuario.setFotoUrl(fotoUrl);
-    }
 
-    public String getBio() { return usuario != null ? usuario.getBio() : null; }
-    public void setBio(String bio) {
-        garantirUsuario();
-        usuario.setBio(bio);
-    }
 
     public String getTipoUsuario() { return usuario != null ? usuario.getTipoUsuario() : "BOLSISTA"; }
     public void setTipoUsuario(String tipoUsuario) {

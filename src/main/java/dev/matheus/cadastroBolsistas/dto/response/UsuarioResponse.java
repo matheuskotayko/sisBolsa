@@ -23,12 +23,6 @@ public record UsuarioResponse(
         @Schema(description = "Tipo de perfil de acesso", example = "BOLSISTA", allowableValues = {"ADMIN", "PROFESSOR", "BOLSISTA"})
         String tipoUsuario,
 
-        @Schema(description = "URL pública da foto de perfil", example = "https://images.unsplash.com/photo-1534528741775-53994a69daeb")
-        String fotoUrl,
-
-        @Schema(description = "Biografia ou apresentação acadêmica", example = "Estudante de Engenharia de Software e bolsista de IC.")
-        String bio,
-
         @Schema(description = "Indica se o cadastro está ativo no sistema", example = "true")
         boolean ativo,
 
@@ -82,7 +76,7 @@ public record UsuarioResponse(
             return null;
         }
         return new UsuarioResponse(
-                u.getPublicId(), u.getNome(), u.getEmail(), u.getTipoUsuario(), u.getFotoUrl(), u.getBio(),
+                u.getPublicId(), u.getNome(), u.getEmail(), u.getTipoUsuario(),
                 u.isAtivo(), null, null, null, null, null, null, u.getNomeLaboratorio(), null,
                 null, null, null, null, null, false, false);
     }
@@ -94,7 +88,7 @@ public record UsuarioResponse(
         String modalidade = b.getModalidadeBolsa() != null ? b.getModalidadeBolsa().name() : null;
         String modalidadeDesc = b.getModalidadeBolsa() != null ? b.getModalidadeBolsa().getDescricao() : null;
         return new UsuarioResponse(
-                b.getPublicId(), b.getNome(), b.getEmail(), b.getTipoUsuario(), b.getFotoUrl(), b.getBio(),
+                b.getPublicId(), b.getNome(), b.getEmail(), b.getTipoUsuario(),
                 b.isAtivo(), b.getCurso(), b.getMatricula(), b.getCpf(), b.getTelefone(),
                 b.getDataNascimento(),
                 b.getLaboratorioPublicId(),
@@ -114,7 +108,7 @@ public record UsuarioResponse(
             return null;
         }
         return new UsuarioResponse(
-                p.getPublicId(), p.getNome(), p.getEmail(), p.getTipoUsuario(), p.getFotoUrl(), p.getBio(),
+                p.getPublicId(), p.getNome(), p.getEmail(), p.getTipoUsuario(),
                 p.isAtivo(), null, null, null, null, null, null, p.getNomeLaboratorio(), null,
                 null, null, null, null, null, false, false);
     }

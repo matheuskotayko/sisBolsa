@@ -22,20 +22,12 @@ public record ProfessorRequest(
 
         @Schema(description = "Senha de acesso (obrigatória na criação, opcional na edição)", example = "12345678", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         @Size(min = 6, message = "A senha precisa ter ao menos 6 caracteres.")
-        String senha,
+        String senha) {
 
-        @Schema(description = "URL pública da foto de perfil", example = "https://i.pravatar.cc/150?img=32", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        String fotoUrl,
-
-        @Schema(description = "Biografia / Apresentação acadêmica", example = "Pesquisadora em sistemas embarcados e Internet das Coisas.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        String bio) {
-
-    /** Normaliza campos de texto: nome (trim), email (trim + lowercase), senha, fotoUrl e bio (trim). */
+    /** Normaliza campos de texto: nome (trim), email (trim + lowercase), senha (trim). */
     public ProfessorRequest {
         nome = nome != null ? nome.trim() : null;
         email = email != null ? email.trim().toLowerCase() : null;
         senha = (senha != null && !senha.isBlank()) ? senha.trim() : null;
-        fotoUrl = (fotoUrl != null && !fotoUrl.isBlank()) ? fotoUrl.trim() : null;
-        bio = (bio != null && !bio.isBlank()) ? bio.trim() : null;
     }
 }

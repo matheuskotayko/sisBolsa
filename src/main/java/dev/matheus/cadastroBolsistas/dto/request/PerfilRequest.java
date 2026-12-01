@@ -24,12 +24,6 @@ public record PerfilRequest(
         @Schema(description = "E-mail de acesso", example = "admin@sisbolsa.com", requiredMode = Schema.RequiredMode.REQUIRED)
         String email,
 
-        @Schema(description = "URL pública da foto de perfil", example = "https://ui-avatars.com/api/?name=Admin", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        String fotoUrl,
-
-        @Schema(description = "Biografia ou resumo acadêmico", example = "Administrador do SisBolsa e responsável pela gestão das bolsas do CTISM.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        String bio,
-
         @Schema(description = "Senha atual (obrigatória apenas se desejar trocar a senha)", example = "12345678", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         String senhaAtual,
 

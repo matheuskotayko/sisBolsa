@@ -46,10 +46,10 @@ public class Professor {
         this.usuario.setAtivo(true);
     }
 
-    public Professor(UUID id, String nome, String email, String senha, boolean ativo, String fotoUrl) {
+    public Professor(UUID id, String nome, String email, String senha, boolean ativo) {
         this.id = id;
         this.publicId = PublicIdGenerator.generateProfessorId();
-        this.usuario = new Usuario(id, nome, email, senha, ativo, "PROFESSOR", fotoUrl, null);
+        this.usuario = new Usuario(id, nome, email, senha, ativo, "PROFESSOR", null);
     }
 
     public Professor(UUID id, Usuario usuario) {
@@ -100,17 +100,7 @@ public class Professor {
         usuario.setAtivo(ativo);
     }
 
-    public String getFotoUrl() { return usuario != null ? usuario.getFotoUrl() : null; }
-    public void setFotoUrl(String fotoUrl) {
-        garantirUsuario();
-        usuario.setFotoUrl(fotoUrl);
-    }
 
-    public String getBio() { return usuario != null ? usuario.getBio() : null; }
-    public void setBio(String bio) {
-        garantirUsuario();
-        usuario.setBio(bio);
-    }
 
     public String getTipoUsuario() { return "PROFESSOR"; }
     public boolean isAdmin() { return false; }

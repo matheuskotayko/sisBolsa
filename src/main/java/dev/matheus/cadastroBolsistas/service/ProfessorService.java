@@ -54,8 +54,6 @@ public class ProfessorService {
         // nome e email já vêm normalizados pelo compact constructor de ProfessorRequest
         p.setNome(body.nome());
         p.setEmail(body.email());
-        p.setFotoUrl(body.fotoUrl());
-        p.setBio(body.bio());
         p.setAtivo(true);
     }
 

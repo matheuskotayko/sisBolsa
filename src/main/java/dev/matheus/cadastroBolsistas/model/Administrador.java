@@ -99,17 +99,7 @@ public class Administrador {
         usuario.setAtivo(ativo);
     }
 
-    public String getFotoUrl() { return usuario != null ? usuario.getFotoUrl() : null; }
-    public void setFotoUrl(String fotoUrl) {
-        garantirUsuario();
-        usuario.setFotoUrl(fotoUrl);
-    }
 
-    public String getBio() { return usuario != null ? usuario.getBio() : null; }
-    public void setBio(String bio) {
-        garantirUsuario();
-        usuario.setBio(bio);
-    }
 
     public String getTipoUsuario() { return "ADMIN"; }
     public boolean isAdmin() { return true; }

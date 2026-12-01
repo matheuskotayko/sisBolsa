@@ -96,7 +96,7 @@ class AuthControllerTest {
     @BeforeEach
     void setUp() {
         usuarioLogado = new Usuario(USUARIO_ID, "Thiago Rocha", "thiago@teste.com",
-                passwordEncoder.encode(SENHA_ATUAL), true, "BOLSISTA", null, null);
+                passwordEncoder.encode(SENHA_ATUAL), true, "BOLSISTA", null);
     }
 
     @AfterEach

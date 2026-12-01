@@ -17,12 +17,6 @@ public record AdministradorResponse(
         @Schema(description = "Tipo de perfil", example = "ADMIN")
         String tipoUsuario,
 
-        @Schema(description = "URL da foto de perfil", example = "https://images.unsplash.com/photo-1534528741775-53994a69daeb")
-        String fotoUrl,
-
-        @Schema(description = "Biografia", example = "Administrador Geral do SisBolsa")
-        String bio,
-
         @Schema(description = "Cargo institucional", example = "Coordenador Geral de TI")
         String cargo,
 
@@ -39,8 +33,6 @@ public record AdministradorResponse(
                 a.getNome(),
                 a.getEmail(),
                 a.getTipoUsuario(),
-                a.getFotoUrl(),
-                a.getBio(),
                 a.getCargo(),
                 a.getTelefone(),
                 a.isAtivo()

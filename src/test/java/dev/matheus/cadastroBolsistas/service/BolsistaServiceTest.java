@@ -46,7 +46,7 @@ class BolsistaServiceTest {
 
     private static BolsistaRequest bolsistaRequest(String laboratorioId) {
         return new BolsistaRequest("Lucas", "lucas@teste.com", "senha123", null, "Engenharia",
-                "2024001", null, null, laboratorioId, "BOLSISTA", null, null, null, null, null, null, null);
+                "2024001", null, null, laboratorioId, "BOLSISTA", null, null, null, null, null);
     }
 
     @Test
@@ -388,7 +388,7 @@ class BolsistaServiceTest {
         admin.setTipoUsuario("ADMIN");
 
         BolsistaRequest req = new BolsistaRequest("Lucas", "lucas@teste.com", "senha123", null, "Engenharia",
-                "2024001", null, null, null, "BOLSISTA", null, null, null, null, null, null, null);
+                "2024001", null, null, null, "BOLSISTA", null, null, null, null, null);
 
         when(passwordEncoder.encode("senha123")).thenReturn("hash123");
 
@@ -418,7 +418,7 @@ class BolsistaServiceTest {
         when(passwordEncoder.encode("senhaNova123")).thenReturn("hashNovo");
 
         BolsistaRequest req = new BolsistaRequest("Lucas Atualizado", "lucas@teste.com", "senhaNova123", null, "Engenharia",
-                "2024001", null, null, null, "BOLSISTA", null, null, null, null, null, null, null);
+                "2024001", null, null, null, "BOLSISTA", null, null, null, null, null);
 
         Bolsista atualizado = bolsistaService.atualizar("bol_123", req, admin);
 
@@ -443,7 +443,7 @@ class BolsistaServiceTest {
         when(repository.findByPublicIdAndAtivoTrue("bol_123")).thenReturn(Optional.of(existente));
 
         BolsistaRequest req = new BolsistaRequest("Lucas Atualizado", "lucas@teste.com", null, null, "Engenharia",
-                "2024001", null, null, null, "BOLSISTA", null, null, null, null, null, null, null);
+                "2024001", null, null, null, "BOLSISTA", null, null, null, null, null);
 
         Bolsista atualizado = bolsistaService.atualizar("bol_123", req, admin);
 

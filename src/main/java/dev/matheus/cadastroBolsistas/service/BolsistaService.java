@@ -287,8 +287,6 @@ public class BolsistaService {
         // nome e email já vêm normalizados pelo compact constructor de BolsistaRequest
         b.setNome(body.nome());
         b.setEmail(body.email());
-        b.setFotoUrl(body.fotoUrl());
-        b.setBio(body.bio());
         b.setAtivo(true);
     }
 
