@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-@Tag(name = "Frequência & Horas", description = "Controle de apontamento de horas, relatórios de produtividade, exportação CSV e emissão de comprovantes em PDF.")
+@Tag(name = "Frequência & Horas", description = "Controle de apontamento de horas, relatórios de produtividade e emissão de comprovantes em PDF.")
 @RestController
 @RequestMapping("/api/v1/frequencia")
 @SecurityRequirement(name = "bearerAuth")
@@ -80,20 +80,6 @@ public class FrequenciaController {
             @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_a1b2c3d4e5f6g7h8i9j0") @RequestParam(required = false) String bolsistaId,
             @AuthenticationPrincipal Usuario usuario) {
         return ResponseEntity.ok(frequenciaService.calcularResumoHoras(usuario, bolsistaId));
-    }
-
-    @Operation(summary = "Exportar frequências em CSV", description = "Gera um arquivo CSV contendo os apontamentos de frequência filtrados por intervalo de datas.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Arquivo CSV gerado", content = @Content(mediaType = "text/csv"))
-    })
-    @GetMapping("/exportar")
-    public ResponseEntity<byte[]> exportar(
-            @Parameter(description = "ID público do bolsista (ex: bol_...)", example = "bol_a1b2c3d4e5f6g7h8i9j0") @RequestParam(required = false) String bolsistaId,
-            @Parameter(description = "Data inicial") @RequestParam(required = false) LocalDate dataInicio,
-            @Parameter(description = "Data final") @RequestParam(required = false) LocalDate dataFim,
-            @AuthenticationPrincipal Usuario usuario) {
-        String csv = frequenciaService.gerarCsv(usuario, bolsistaId, dataInicio, dataFim);
-        return ArquivoDownloadUtil.csv("frequencias.csv", csv);
     }
 
     @Operation(summary = "Emitir comprovante de frequência em PDF", description = "Gera documento PDF formatado com dados cadastrais do bolsista, laboratório, orientador, tabela zebrada de horas e campos para assinatura.")

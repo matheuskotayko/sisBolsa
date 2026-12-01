@@ -14,10 +14,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -200,33 +196,5 @@ class FrequenciaServiceTest {
 
         assertEquals(4.0, resumo.horasMes());
         assertEquals(10.0, resumo.horasTotal());
-    }
-
-    @Test
-    void gerarCsv_paraAdmin_retornaCabecalhoELinhas() {
-        Usuario admin = new Usuario();
-        admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario(TipoUsuario.ADMIN);
-
-        Frequencia f = new Frequencia();
-        f.setId(UUID.randomUUID());
-        f.setPublicId("frq_123");
-        Bolsista b = new Bolsista();
-        b.setNome("Lucas");
-        f.setBolsista(b);
-        f.setData(LocalDate.of(2026, 9, 20));
-        f.setHorasTrabalhadas(4.0);
-        f.setDescricao("Desenvolvimento do backend");
-        f.setLinkComprovante("https://link.com");
-
-        Page<Frequencia> page = new PageImpl<>(List.of(f));
-        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(page);
-
-        String csv = frequenciaService.gerarCsv(admin, null, null, null);
-
-        assertTrue(csv.contains("ID,Bolsista,Data,Horas Trabalhadas,Descricao,LinkComprovante"));
-        assertTrue(csv.contains("frq_123"));
-        assertTrue(csv.contains("\"Lucas\""));
-        assertTrue(csv.contains("4.0"));
     }
 }

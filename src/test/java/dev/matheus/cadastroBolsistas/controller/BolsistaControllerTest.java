@@ -23,7 +23,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -170,18 +169,5 @@ class BolsistaControllerTest {
                 .andExpect(jsonPath("$.nome").value("Lucas Atualizado"));
 
         verify(bolsistaService).atualizar(eq(publicId), any(BolsistaRequest.class), any(Usuario.class));
-    }
-
-    @Test
-    void exportar_retornaCsvEHeaderCorreto() throws Exception {
-        when(bolsistaService.gerarCsv(any(Usuario.class))).thenReturn("ID,Nome\n1,Lucas\n");
-
-        mockMvc.perform(get("/api/v1/bolsista/exportar"))
-                .andExpect(status().isOk())
-                .andExpect(header().string("Content-Type", "text/csv;charset=UTF-8"))
-                .andExpect(header().string("Content-Disposition", "attachment; filename=bolsistas.csv"))
-                .andExpect(content().string("ID,Nome\n1,Lucas\n"));
-
-        verify(bolsistaService).gerarCsv(any(Usuario.class));
     }
 }

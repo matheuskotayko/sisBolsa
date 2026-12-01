@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.controller;
 
-import dev.matheus.cadastroBolsistas.common.ArquivoDownloadUtil;
 import dev.matheus.cadastroBolsistas.dto.request.BolsistaRequest;
 import dev.matheus.cadastroBolsistas.dto.response.ErroResponse;
 import dev.matheus.cadastroBolsistas.dto.response.OpcaoResponse;
@@ -29,7 +28,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.List;
 
 @Tag(name = "Bolsista", description = "Gestão de bolsistas, dados acadêmicos, modalidades de bolsa e projetos vinculados.")
@@ -91,18 +89,6 @@ public class BolsistaController {
     @GetMapping("/modalidades")
     public ResponseEntity<List<OpcaoResponse>> modalidades() {
         return ResponseEntity.ok(bolsistaService.listarModalidades());
-    }
-
-    @Operation(summary = "Exportar bolsistas em formato CSV", description = "Gera planilha CSV com todos os dados cadastrais dos bolsistas de acordo com o escopo do usuário autenticado (restrito a ADMIN e PROFESSOR).")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Arquivo CSV para download", content = @Content(mediaType = "text/csv")),
-            @ApiResponse(responseCode = "403", description = "Acesso negado para bolsistas", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
-    })
-    @GetMapping("/exportar")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PROFESSOR')")
-    public ResponseEntity<byte[]> exportar(@AuthenticationPrincipal Usuario usuario) {
-        String csv = bolsistaService.gerarCsv(usuario);
-        return ArquivoDownloadUtil.csv("bolsistas.csv", csv);
     }
 
     @Operation(summary = "Listar projetos vinculados a um bolsista", description = "Retorna todos os projetos de pesquisa dos quais o bolsista é membro ativo.")

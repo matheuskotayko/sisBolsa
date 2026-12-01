@@ -1,9 +1,7 @@
 package dev.matheus.cadastroBolsistas.service;
 
-import dev.matheus.cadastroBolsistas.common.CsvUtil;
 import dev.matheus.cadastroBolsistas.common.StringUtil;
 import dev.matheus.cadastroBolsistas.dto.request.BolsistaRequest;
-import dev.matheus.cadastroBolsistas.dto.response.UsuarioResponse;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
 import dev.matheus.cadastroBolsistas.exceptions.RecursoNaoEncontradoException;
 import dev.matheus.cadastroBolsistas.model.TipoUsuario;
@@ -28,9 +26,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 /*
  * Regras de negócio de bolsistas com suporte a identificadores públicos e UUIDs.
@@ -68,12 +64,6 @@ public class BolsistaService {
     public void exigirPodeCadastrarUsuario(Usuario logado) {
         if (logado.isBolsista()) {
             throw new PermissaoNegadaException("Bolsista nao cadastra usuario.");
-        }
-    }
-
-    public void exigirPodeExportarUsuarios(Usuario logado) {
-        if (logado.isBolsista()) {
-            throw new PermissaoNegadaException("Bolsista nao exporta a lista de usuarios.");
         }
     }
 
@@ -214,67 +204,12 @@ public class BolsistaService {
         return b;
     }
 
-    public String gerarCsv(Usuario usuario) {
-        exigirPodeExportarUsuarios(usuario);
-        ArrayList<Bolsista> lista = new ArrayList<>(listarTodos());
-        lista = filtrarPorEscopo(lista, usuario);
-
-        StringBuilder sb = new StringBuilder("ID,Nome,Email,Tipo,Curso,Matricula,Cargo,Modalidade,Valor,DataInicio,DataFim,Laboratorio\n");
-        for (Bolsista b : lista) {
-            UsuarioResponse r = UsuarioResponse.from(b);
-            sb.append(String.join(",",
-                    String.valueOf(r.id()), CsvUtil.escapar(r.nome()), CsvUtil.escapar(r.email()), CsvUtil.escapar(String.valueOf(r.tipoUsuario())),
-                    CsvUtil.escapar(r.curso()), CsvUtil.escapar(r.matricula()), CsvUtil.escapar(r.cargo()),
-                    CsvUtil.escapar(r.modalidadeBolsaDescricao()), CsvUtil.escapar(r.valorBolsa() != null ? String.format(java.util.Locale.US, "%.2f", r.valorBolsa()) : ""),
-                    CsvUtil.escapar(r.dataInicioBolsa() != null ? r.dataInicioBolsa().toString() : ""),
-                    CsvUtil.escapar(r.dataFimBolsa() != null ? r.dataFimBolsa().toString() : ""),
-                    CsvUtil.escapar(r.nomeLaboratorio()))).append("\n");
-        }
-        return sb.toString();
-    }
-
     /** exclusao logica; so quem gerencia o bolsista pode (ser dono do cadastro nao basta). */
     @Transactional
     public void excluir(String id, Usuario logado) {
         Bolsista b = buscarComPermissaoDeExclusao(id, logado);
         b.setAtivo(false);
         repository.save(b);
-    }
-
-    public ArrayList<Bolsista> filtrarPorEscopo(ArrayList<Bolsista> lista, Usuario usuarioLogado) {
-        if (usuarioLogado == null) {
-            return new ArrayList<>();
-        }
-        if (usuarioLogado.isAdmin()) {
-            return lista;
-        }
-        if (usuarioLogado.isProfessor()) {
-            List<Laboratorio> labsCoordenados =
-                    laboratorioRepository.findByCoordenadorIdAndAtivoTrueOrderByNome(usuarioLogado.getId());
-            Set<UUID> labIds = labsCoordenados.stream()
-                    .map(Laboratorio::getId)
-                    .collect(Collectors.toSet());
-
-            ArrayList<Bolsista> filtrados = new ArrayList<>();
-            for (Bolsista b : lista) {
-                if (b.getLaboratorioId() != null && labIds.contains(b.getLaboratorioId())) {
-                    filtrados.add(b);
-                }
-            }
-            return filtrados;
-        }
-        if (usuarioLogado.isBolsista()) {
-            Bolsista bLogado = buscarPorId(usuarioLogado.getId());
-            UUID labId = bLogado != null ? bLogado.getLaboratorioId() : null;
-            ArrayList<Bolsista> filtrados = new ArrayList<>();
-            for (Bolsista b : lista) {
-                if (Objects.equals(b.getLaboratorioId(), labId)) {
-                    filtrados.add(b);
-                }
-            }
-            return filtrados;
-        }
-        return new ArrayList<>();
     }
 
     /** tamanho minimo fica no @Size do request; aqui so a obrigatoriedade no cadastro. */
@@ -331,7 +266,7 @@ public class BolsistaService {
         return repository.findAll(filtro, Filtros.ordenado(pageable, Sort.by("usuario.nome")));
     }
 
-    /** mesmo recorte do filtrarPorEscopo, so que como predicado no banco para a paginacao contar certo. */
+    /** recorte por escopo do usuario logado, como predicado no banco para a paginacao contar certo. */
     private Specification<Bolsista> escopo(Usuario logado) {
         if (logado.isAdmin()) {
             return (raiz, consulta, cb) -> cb.conjunction();

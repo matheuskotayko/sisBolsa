@@ -29,12 +29,12 @@ Tudo sob `/api/v1`, exceto o que está marcado como público.
 | Recurso | Caminho | O que faz |
 |---|---|---|
 | Autenticação | `/auth` | `login` (público), `logout`, `me`, `perfil`, `cadastro-admin` e recuperação de senha por código (públicos) |
-| Bolsistas | `/bolsista` | CRUD, cargos, modalidades, exportação CSV, projetos do bolsista |
+| Bolsistas | `/bolsista` | CRUD, cargos, modalidades, projetos do bolsista |
 | Professores | `/professor` | CRUD (somente `ADMIN`) |
 | Administradores | `/administrador` | CRUD (somente `ADMIN`, limite de 3 ativos) |
 | Laboratórios | `/laboratorio` | CRUD, bolsistas e projetos do laboratório, capacidade |
 | Projetos | `/projeto` | CRUD, vínculo e desvínculo de membros |
-| Frequência | `/frequencia` | apontamento de horas, resumo, exportação CSV, comprovante em PDF |
+| Frequência | `/frequencia` | apontamento de horas, resumo, comprovante em PDF |
 | Cursos | `/curso` | listagem e cadastro |
 | Relatórios | `/relatorio` | ocupação dos laboratórios, horas no mês, bolsistas por cargo, projetos por laboratório (somente `ADMIN`) |
 
@@ -109,7 +109,7 @@ src/main/java/dev/matheus/cadastroBolsistas/
 ├── dto/          request/ (entrada validada) e response/ (saída)
 ├── exceptions/   exceções de domínio e ApiExceptionHandler
 ├── infra/        SecurityConfig e security/ (TokenServiceJWT, JwtAuthenticationFilter)
-└── common/       utilitários (CSV, ids públicos, OpenAPI)
+└── common/       utilitários (ids públicos, download de PDF, OpenAPI)
 src/main/resources/db/migration/   migrations Flyway (V1..V15)
 ```
 

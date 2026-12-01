@@ -56,7 +56,7 @@ public class OpenApiConfig {
                         new Tag().name("Laboratório").description("Gestão de laboratórios de pesquisa, vinculação de coordenadores e controle de ocupação."),
                         new Tag().name("Projeto").description("Gestão de projetos de pesquisa, vinculação de membros e anexação de entregáveis/repositórios."),
                         new Tag().name("Curso").description("Lista de cursos disponíveis para vínculo de bolsistas, com cadastro restrito a Administradores."),
-                        new Tag().name("Frequência & Horas").description("Apontamento de horas trabalhadas, resumo mensal, exportação em CSV e emissão de comprovantes em PDF."),
+                        new Tag().name("Frequência & Horas").description("Apontamento de horas trabalhadas, resumo mensal e emissão de comprovantes em PDF."),
                         new Tag().name("Relatório & Estatísticas").description("Métricas consolidadas de ocupação, carga horária mensal e projetos ativos (exclusivo para perfil ADMIN).")
                 ))
                 .components(new Components().addSecuritySchemes(BEARER_AUTH,

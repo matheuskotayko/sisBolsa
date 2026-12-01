@@ -271,14 +271,6 @@ class BolsistaServiceTest {
     }
 
     @Test
-    void exigirPodeExportarUsuarios_bolsista_lancaPermissaoNegada() {
-        Usuario bolsista = new Usuario();
-        bolsista.setTipoUsuario(TipoUsuario.BOLSISTA);
-
-        assertThrows(PermissaoNegadaException.class, () -> bolsistaService.exigirPodeExportarUsuarios(bolsista));
-    }
-
-    @Test
     void inserir_setaAtivoTrueAntesDeSalvar() throws SQLException {
         Bolsista bolsista = new Bolsista();
         bolsista.setAtivo(false);
@@ -452,28 +444,5 @@ class BolsistaServiceTest {
         assertEquals("hashAntigo", atualizado.getSenha());
         verify(passwordEncoder, never()).encode(any());
         verify(repository).save(existente);
-    }
-
-    @Test
-    void gerarCsv_paraAdmin_retornaLinhasFormatadas() {
-        Usuario admin = new Usuario();
-        admin.setId(UUID.randomUUID());
-        admin.setTipoUsuario(TipoUsuario.ADMIN);
-
-        Bolsista b = new Bolsista();
-        b.setId(UUID.randomUUID());
-        b.setNome("Lucas");
-        b.setEmail("lucas@teste.com");
-        b.setTipoUsuario(TipoUsuario.BOLSISTA);
-        b.setCurso("Computação");
-        b.setAtivo(true);
-
-        when(repository.findByAtivoTrueOrderByNome()).thenReturn(List.of(b));
-
-        String csv = bolsistaService.gerarCsv(admin);
-
-        assertTrue(csv.contains("ID,Nome,Email,Tipo,Curso,Matricula,Cargo,Modalidade,Valor,DataInicio,DataFim,Laboratorio"));
-        assertTrue(csv.contains("\"Lucas\""));
-        assertTrue(csv.contains("\"Computação\""));
     }
 }

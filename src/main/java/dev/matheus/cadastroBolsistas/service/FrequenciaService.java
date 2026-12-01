@@ -1,6 +1,5 @@
 package dev.matheus.cadastroBolsistas.service;
 
-import dev.matheus.cadastroBolsistas.common.CsvUtil;
 import dev.matheus.cadastroBolsistas.dto.request.FrequenciaRequest;
 import dev.matheus.cadastroBolsistas.dto.response.ResumoHorasResponse;
 import dev.matheus.cadastroBolsistas.exceptions.PermissaoNegadaException;
@@ -292,25 +291,5 @@ public class FrequenciaService {
                 .mapToDouble(Frequencia::getHorasTrabalhadas).sum();
         double total = todas.stream().mapToDouble(Frequencia::getHorasTrabalhadas).sum();
         return new ResumoHorasResponse(mes, total);
-    }
-
-    public String gerarCsv(Usuario usuario, String bolsistaId, LocalDate dataInicio, LocalDate dataFim) {
-        UUID filtro = resolverFiltro(usuario, bolsistaId);
-
-        List<Frequencia> lista = (filtro == null && usuario.isProfessor())
-                ? buscarPorBolsistas(bolsistaService.idsDosBolsistasCoordenadosPor(usuario.getId()), dataInicio, dataFim, null, null)
-                : buscarFrequencias(filtro, dataInicio, dataFim, null, null);
-
-        StringBuilder sb = new StringBuilder("ID,Bolsista,Data,Horas Trabalhadas,Descricao,LinkComprovante\n");
-        for (Frequencia f : lista) {
-            sb.append(String.join(",",
-                    f.getPublicId(),
-                    CsvUtil.escapar(f.getNomeBolsista()),
-                    f.getData() != null ? f.getData().toString() : "",
-                    String.valueOf(f.getHorasTrabalhadas()),
-                    CsvUtil.escapar(f.getDescricao()),
-                    CsvUtil.escapar(f.getLinkComprovante()))).append("\n");
-        }
-        return sb.toString();
     }
 }
