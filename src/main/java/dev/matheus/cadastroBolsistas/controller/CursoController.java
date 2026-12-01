@@ -10,7 +10,6 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +27,6 @@ import java.util.List;
 @Tag(name = "Curso", description = "Lista de cursos disponíveis para vínculo de bolsistas.")
 @RestController
 @RequestMapping("/api/v1/curso")
-@SecurityRequirement(name = "bearerAuth")
 public class CursoController {
 
     private final CursoService cursoService;

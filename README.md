@@ -108,8 +108,8 @@ src/main/java/dev/matheus/cadastroBolsistas/
 ├── model/        entidades JPA
 ├── dto/          request/ (entrada validada) e response/ (saída)
 ├── exceptions/   exceções de domínio e ApiExceptionHandler
-├── infra/        SecurityConfig e security/ (TokenServiceJWT, JwtAuthenticationFilter)
-└── common/       utilitários (ids públicos, OpenAPI)
+├── infra/        SecurityConfig, OpenApiConfig e security/ (TokenServiceJWT, JwtAuthenticationFilter)
+└── common/       gerador de ids públicos
 src/main/resources/db/migration/   migrations Flyway (V1..V15)
 ```
 

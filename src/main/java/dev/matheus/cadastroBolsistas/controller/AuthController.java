@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpHeaders;
@@ -63,6 +63,7 @@ public class AuthController {
             @ApiResponse(responseCode = "401", description = "E-mail ou senha incorretos", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "429", description = "Conta temporariamente bloqueada por excesso de tentativas incorretas", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
+    @SecurityRequirements
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Credenciais de e-mail e senha", required = true)
                                                  @Valid @RequestBody LoginRequest body) {
@@ -78,7 +79,6 @@ public class AuthController {
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Logout efetuado com sucesso")
     })
-    @SecurityRequirement(name = "bearerAuth")
     @PostMapping("/logout")
     public ResponseEntity<Void> logout() {
         return ResponseEntity.noContent().build();
@@ -89,7 +89,6 @@ public class AuthController {
             @ApiResponse(responseCode = "200", description = "Dados do usuário logado", content = @Content(schema = @Schema(implementation = UsuarioResponse.class))),
             @ApiResponse(responseCode = "401", description = "Não autenticado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
-    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me")
     public ResponseEntity<UsuarioResponse> eu(@AuthenticationPrincipal Usuario usuario) {
         return ResponseEntity.ok(UsuarioResponse.from(usuario));
@@ -101,7 +100,6 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos ou senha atual incorreta", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "401", description = "Não autenticado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
-    @SecurityRequirement(name = "bearerAuth")
     @PatchMapping("/perfil")
     public ResponseEntity<UsuarioResponse> atualizarPerfil(
             @AuthenticationPrincipal Usuario usuario,
@@ -116,6 +114,7 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos ou senhas divergentes", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "409", description = "Limite de administradores atingido", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
+    @SecurityRequirements
     @PostMapping("/cadastro-admin")
     public ResponseEntity<UsuarioResponse> cadastrarAdmin(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dados para cadastro de administrador", required = true)
                                                          @Valid @RequestBody CadastroAdminRequest body,
@@ -134,6 +133,7 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "E-mail inválido", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "404", description = "E-mail não encontrado no sistema", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
+    @SecurityRequirements
     @PostMapping("/solicitacao-redefinicao-senha")
     public ResponseEntity<EsqueciSenhaResponse> esqueciSenha(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "E-mail do usuário", required = true)
                                            @Valid @RequestBody EsqueciSenhaRequest body) {
@@ -154,6 +154,7 @@ public class AuthController {
             @ApiResponse(responseCode = "400", description = "Código inválido, expirado ou senhas divergentes", content = @Content(schema = @Schema(implementation = ErroResponse.class))),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado", content = @Content(schema = @Schema(implementation = ErroResponse.class)))
     })
+    @SecurityRequirements
     @PostMapping("/redefinicao-senha")
     public ResponseEntity<MensagemResponse> redefinirSenha(@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Dados para redefinição de senha", required = true)
                                               @Valid @RequestBody RedefinirSenhaRequest body) {

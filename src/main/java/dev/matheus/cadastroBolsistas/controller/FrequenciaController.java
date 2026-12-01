@@ -21,7 +21,6 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springdoc.core.annotations.ParameterObject;
@@ -45,7 +44,6 @@ import java.util.UUID;
 @Tag(name = "Frequência & Horas", description = "Controle de apontamento de horas, relatórios de produtividade e emissão de comprovantes em PDF.")
 @RestController
 @RequestMapping("/api/v1/frequencia")
-@SecurityRequirement(name = "bearerAuth")
 public class FrequenciaController {
 
     private final FrequenciaService frequenciaService;

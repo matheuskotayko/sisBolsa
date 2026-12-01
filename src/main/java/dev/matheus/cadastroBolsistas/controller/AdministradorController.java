@@ -10,7 +10,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -32,7 +31,6 @@ import java.util.List;
 @RequestMapping("/api/v1/administrador")
 @PreAuthorize("hasRole('ADMIN')")
 @Tag(name = "Administrador", description = "Gestão de perfis e contas administrativas do sistema.")
-@SecurityRequirement(name = "bearerAuth")
 public class AdministradorController {
 
     private final AdministradorService service;
