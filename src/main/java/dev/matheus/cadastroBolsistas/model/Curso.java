@@ -1,6 +1,6 @@
 package dev.matheus.cadastroBolsistas.model;
 
-import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import dev.matheus.cadastroBolsistas.common.GeradorIdPublico;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,7 +34,7 @@ public class Curso {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId = PublicIdGenerator.generateCursoId();
+    private String publicId;
 
     private String nome;
 
@@ -43,7 +43,7 @@ public class Curso {
     @PrePersist
     public void prePersist() {
         if (this.publicId == null || this.publicId.isBlank()) {
-            this.publicId = PublicIdGenerator.generateCursoId();
+            this.publicId = GeradorIdPublico.gerar("cur");
         }
     }
 

@@ -1,6 +1,6 @@
 package dev.matheus.cadastroBolsistas.model;
 
-import dev.matheus.cadastroBolsistas.common.PublicIdGenerator;
+import dev.matheus.cadastroBolsistas.common.GeradorIdPublico;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -45,7 +45,7 @@ public class Bolsista {
     private UUID id;
 
     @Column(name = "public_id", unique = true, nullable = false, updatable = false, length = 36)
-    private String publicId = PublicIdGenerator.generateBolsistaId();
+    private String publicId;
 
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @MapsId
@@ -97,7 +97,7 @@ public class Bolsista {
     @PrePersist
     public void prePersist() {
         if (this.publicId == null || this.publicId.isBlank()) {
-            this.publicId = PublicIdGenerator.generateBolsistaId();
+            this.publicId = GeradorIdPublico.gerar("bol");
         }
     }
 
