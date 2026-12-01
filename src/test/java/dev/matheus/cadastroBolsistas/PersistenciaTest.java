@@ -6,6 +6,8 @@ import dev.matheus.cadastroBolsistas.model.Professor;
 import dev.matheus.cadastroBolsistas.model.Usuario;
 import dev.matheus.cadastroBolsistas.repository.AdministradorRepository;
 import dev.matheus.cadastroBolsistas.repository.BolsistaRepository;
+import dev.matheus.cadastroBolsistas.repository.Filtros;
+import dev.matheus.cadastroBolsistas.repository.LaboratorioRepository;
 import dev.matheus.cadastroBolsistas.repository.ProfessorRepository;
 import dev.matheus.cadastroBolsistas.repository.RelatorioRepository;
 import org.junit.jupiter.api.Test;
@@ -38,6 +40,9 @@ class PersistenciaTest {
 
     @Autowired
     private RelatorioRepository relatorios;
+
+    @Autowired
+    private LaboratorioRepository laboratorios;
 
     private static void preencher(Usuario u, String email) {
         u.setNome("Teste Persistencia");
@@ -78,6 +83,11 @@ class PersistenciaTest {
         preencher(b.getUsuario(), "admin@sisbolsa.com");
 
         assertThrows(DataIntegrityViolationException.class, () -> bolsistas.saveAndFlush(b));
+    }
+
+    @Test
+    void buscaDeLaboratorioPeloNomeDoCoordenadorResolve() {
+        assertDoesNotThrow(() -> laboratorios.findAll(Filtros.laboratorio("Roberto")));
     }
 
     @Test

@@ -93,7 +93,7 @@ public final class Filtros {
             ps.add(cb.isTrue(raiz.get("ativo")));
             if (temTermo(buscaNome)) {
                 /* o coordenador e opcional, entao o join precisa ser LEFT pra nao sumir com labs sem coordenador. */
-                Path<?> coordenador = raiz.join("coordenadorProfessor", JoinType.LEFT).get("nome");
+                Path<?> coordenador = raiz.join("coordenadorProfessor", JoinType.LEFT).join("usuario", JoinType.LEFT).get("nome");
                 ps.add(cb.or(contem(raiz.get("nome"), buscaNome, cb),
                         contem(raiz.get("areaPesquisa"), buscaNome, cb),
                         contem(coordenador, buscaNome, cb)));

@@ -34,6 +34,12 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(e.getStatusCode()).body(new ErroResponse(motivo));
     }
 
+    /* ?sort= com campo que a entidade nao tem (o swagger manda "string" por padrao). */
+    @ExceptionHandler(org.springframework.data.core.PropertyReferenceException.class)
+    public ResponseEntity<ErroResponse> ordenacaoInvalida(org.springframework.data.core.PropertyReferenceException e) {
+        return ResponseEntity.badRequest().body(new ErroResponse("Campo de ordenacao invalido: " + e.getPropertyName()));
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErroResponse> dadosInvalidos(IllegalArgumentException e) {
         return ResponseEntity.badRequest().body(new ErroResponse(e.getMessage()));
